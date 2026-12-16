@@ -1,0 +1,29 @@
+# Sources à surveiller, par pays
+
+Point de départ de la collecte automatique : pour chaque pays, la page du régulateur passe en premier (règle F-34), puis les pages d'offres des opérateurs. État au 16/12/2026.
+
+| Pays | Régulateur | Page tarifs du régulateur | Pages des opérateurs | État |
+| --- | --- | --- | --- | --- |
+| Mali | AMRTP | à trouver | orangemali.com (forfaits jour, semaine, mois ; tickets prépayés), telecelmali.com (offres mobiles, solutions prépayées), page Facebook de Moov Africa Malitel | relevé ; SMS Moov manquant ; vérifier sur le site de l'AMRTP |
+| Sénégal | ARTP | artp.sn, observatoire trimestriel des tarifs (PDF) et notes IPSM | à ajouter pour la data | voix et SMS relevés ; data manquante |
+| Côte d'Ivoire | ARTCI | à trouver | orange.ci/fr/les-pass-internet.html, mtn.ci/deal/packs-internet/, moov-africa.ci/espace-particulier/forfaits-internet-classics/ | data relevée ; voix et SMS manquants |
+| Togo | ARCEP Togo | arcep.tg/observatoire-2/tarifs-2/ (grille de sept. 2023) | moov-africa.tg/particulier/forfaits-internet-4g/, site de Yas Togo | relevé sur une grille de 2023, à confirmer |
+| Niger | ARCEP Niger | arcep.ne/tarifs/ | — | Airtel complet ; voix et SMS Moov manquants ; Niger Télécoms et Zamani non relevés |
+| Bénin | ARCEP Bénin | arcep.bj (observatoire trimestriel de la téléphonie mobile, PDF) | celtiis.bj (Pay as you Go) | Celtiis relevé ; MTN et Moov manquants |
+| Burkina Faso | ARCEP Burkina | arcep.bf, à explorer | orange.bf (pages forfaits, une redirige en boucle), sites de Moov Africa et Telecel Faso | à relever |
+| Guinée-Bissau | ARN | à trouver | orange-bissau.com, site de Telecel | à relever |
+
+## Collecte automatique
+
+- `robots.csv` : les pages surveillées (une ligne par robot). Ajouter une ligne pour surveiller une nouvelle page.
+- `collecter.ps1` : lance la collecte (clic droit, « Exécuter avec PowerShell »). Résultat dans `1-donnees/collecte.csv`, visible dans l'écran Robots du tableau de bord (bouton « Relire les fichiers CSV »).
+- `etat/` : ce que chaque robot a vu au dernier passage, pour comparer au suivant. Ne pas modifier à la main.
+- `installer-collecte-hebdo.ps1` : programme la collecte chaque lundi à 8 h ; `-Retirer` pour l'enlever. Installée le 16/12/2026 sur cet ordinateur ; si l'ordinateur est éteint le lundi matin, la collecte se lance au démarrage suivant.
+
+Chaque robot garde les montants en FCFA de la page quand il en trouve au moins 3, sinon le texte de la page, plus la liste des PDF publiés. Au passage suivant, il signale ce qui est apparu ou a disparu. Premier passage le 16/12/2026 : 14 pages lues. Le serveur d'Orange Mali ne répond pas toujours : le robot fait 3 essais espacés avant de déclarer une page « non lue ». Ses prix ne sont pas écrits dans la page : le robot les demande au catalogue d'Orange (getvariantprices.jsp), comme le fait le navigateur.
+
+## Points d'attention pour l'automatisation
+
+- Plusieurs sources sont des PDF (ARTP, ARCEP Bénin) ou des images (Moov Mali sur Facebook) : il faut une lecture de PDF, et les images restent en relevé manuel.
+- Certaines pages se chargent mal ou redirigent en boucle (orange.bf) : le robot doit signaler l'erreur, pas inventer.
+- Chaque prix collecté par un robot passe par la file de validation avant d'entrer dans la base de référence.

@@ -1,0 +1,20 @@
+﻿operateur;nom;nom_court;couleur;code_pays;pays;regulateur
+orange;Orange Mali;Orange;#ff7a1a;ML;Mali;AMRTP
+moov;Moov Africa Malitel;Moov;#1d5fd1;ML;Mali;AMRTP
+telecel;Telecel Mali;Telecel;#c8102e;ML;Mali;AMRTP
+sn_orange;Orange Sénégal (Sonatel);Orange;#e8590c;SN;Sénégal;ARTP
+sn_yas;Yas Sénégal;Yas;#7b2cbf;SN;Sénégal;ARTP
+sn_expresso;Expresso Sénégal;Expresso;#0f9d58;SN;Sénégal;ARTP
+ci_orange;Orange Côte d'Ivoire;Orange;#f59f00;CI;Côte d'Ivoire;ARTCI
+ci_mtn;MTN Côte d'Ivoire;MTN;#c99700;CI;Côte d'Ivoire;ARTCI
+ci_moov;Moov Africa Côte d'Ivoire;Moov;#3b82f6;CI;Côte d'Ivoire;ARTCI
+tg_yas;Yas Togo (ex-Togocom);Yas;#9d4edd;TG;Togo;ARCEP Togo
+tg_moov;Moov Africa Togo;Moov;#0ea5e9;TG;Togo;ARCEP Togo
+ne_airtel;Airtel Niger (Celtel);Airtel;#e11d48;NE;Niger;ARCEP Niger
+ne_moov;Moov Africa Niger;Moov;#1e40af;NE;Niger;ARCEP Niger
+bj_celtiis;Celtiis Bénin;Celtiis;#0d9488;BJ;Bénin;ARCEP Bénin
+bf_orange;Orange Burkina Faso;Orange;#ea580c;BF;Burkina Faso;ARCEP Burkina
+bf_moov;Moov Africa Burkina (Onatel);Moov;#2563eb;BF;Burkina Faso;ARCEP Burkina
+bf_telecel;Telecel Faso;Telecel;#b91c1c;BF;Burkina Faso;ARCEP Burkina
+gw_orange;Orange Bissau;Orange;#f97316;GW;Guinée-Bissau;ARN-TIC
+gw_telecel;Telecel Guiné-Bissau (ex-MTN);Telecel;#dc2626;GW;Guinée-Bissau;ARN-TIC

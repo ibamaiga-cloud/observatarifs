@@ -1,0 +1,155 @@
+﻿code_pays;operateur;service;offre;prix_fcfa;volume;unite_volume;validite_jours;date_effet;periode;source;note
+ML;orange;data;Forfait 80 Mo · 1 jour;100;80;Mo;1;2026-12-16;;oj;
+ML;orange;data;Forfait 80 Mo · 4 jours;150;80;Mo;4;2026-12-16;;oj;
+ML;orange;data;Forfait 200 Mo;250;200;Mo;1;2026-12-16;;oj;+ 120 min Spotify
+ML;orange;data;Forfait 2,5 Go;1000;2560;Mo;1;2026-12-16;;oj;
+ML;orange;data;Forfait 600 Mo;500;600;Mo;7;2026-12-16;;os;
+ML;orange;data;Forfait 1,5 Go;1000;1536;Mo;7;2026-12-16;;os;+ 360 min Spotify
+ML;orange;data;Forfait 4,5 Go;2000;4608;Mo;7;2026-12-16;;os;+ 720 min Spotify
+ML;orange;data;Forfait 3 Go;2000;3072;Mo;30;2026-12-16;;om;
+ML;orange;data;Forfait 12 Go;5000;12288;Mo;30;2026-12-16;;om;+ 1 440 min Spotify
+ML;orange;data;Forfait 30 Go;10000;30720;Mo;30;2026-12-16;;om;+ 3 600 min Spotify
+ML;orange;data;Forfait 45 Go;15000;46080;Mo;30;2026-12-16;;om;
+ML;moov;data;Pass Jour 208 Mo;250;208;Mo;1;2026-06-24;;mv;
+ML;moov;data;Pass Jour 55 Mo;100;55;Mo;4;2026-06-24;;mv;
+ML;moov;data;Pass Jour 120 Mo;200;120;Mo;4;2026-06-24;;mv;
+ML;moov;data;Pass Jour 650 Mo;500;650;Mo;2;2026-06-24;;mv;
+ML;moov;data;Pass Jour 2,6 Go;1000;2662;Mo;1;2026-06-24;;mv;
+ML;moov;data;Pass Jour 5,2 Go;2000;5325;Mo;2;2026-06-24;;mv;
+ML;moov;data;Pass Semaine 600 Mo;500;600;Mo;7;2026-06-24;;mv;
+ML;moov;data;Pass Semaine 1,5 Go;1000;1536;Mo;7;2026-06-24;;mv;
+ML;moov;data;Pass Semaine 1,9 Go;1200;1946;Mo;7;2026-06-24;;mv;
+ML;moov;data;Pass Semaine 4,5 Go;2000;4608;Mo;7;2026-06-24;;mv;
+ML;moov;data;Pass Mois 500 Mo;500;500;Mo;30;2026-06-24;;mv;
+ML;moov;data;Pass Mois 1,2 Go;1000;1229;Mo;30;2026-06-24;;mv;
+ML;moov;data;Pass Mois 3 Go;2000;3072;Mo;30;2026-06-24;;mv;
+ML;moov;data;Pass Mois 16 Go;4500;16384;Mo;30;2026-06-24;;mv;
+ML;moov;data;Pass Mois 35 Go;10000;35840;Mo;30;2026-06-24;;mv;
+ML;moov;data;Pass Mois 50 Go;15000;51200;Mo;30;2026-06-24;;mv;
+ML;telecel;data;Forfait Data 36 Mo;100;36;Mo;30;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 300 Mo;400;300;Mo;30;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 420 Mo;450;420;Mo;30;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 1 Go;1000;1024;Mo;30;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 2,5 Go;1800;2560;Mo;30;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 4 Go;2500;4096;Mo;30;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 12 Go;5000;12288;Mo;30;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 25 Go;9000;25600;Mo;30;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 35 Go;10000;35840;Mo;30;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 60 Mo;150;60;Mo;4;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 200 Mo;200;200;Mo;2;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 650 Mo;500;650;Mo;2;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 2 Go;1000;2048;Mo;2;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 1,5 Go;1000;1536;Mo;7;2026-05-01;;tc;
+ML;telecel;data;Forfait Data 6,5 Go;2000;6656;Mo;7;2026-05-01;;tc;
+CI;ci_orange;data;Pass 1,5 Go · 5 jours;1000;1536;Mo;5;2026-12-16;;oci;
+CI;ci_orange;data;Pass 1,5 Go · 7 jours;1200;1536;Mo;7;2026-12-16;;oci;+ vidéos flash foot
+CI;ci_orange;data;Pass 2,5 Go;1500;2560;Mo;7;2026-12-16;;oci;
+CI;ci_orange;data;Pass 3,5 Go;2500;3584;Mo;30;2026-12-16;;oci;
+CI;ci_orange;data;Pass 7,2 Go;5000;7373;Mo;30;2026-12-16;;oci;
+CI;ci_orange;data;Pass 18 Go;10000;18432;Mo;30;2026-12-16;;oci;
+CI;ci_orange;data;Pass 40 Go;20000;40960;Mo;30;2026-12-16;;oci;
+CI;ci_mtn;data;Pack Internet 1,5 Go;1000;1536;Mo;5;2026-12-16;;mci;
+CI;ci_mtn;data;Pack Internet 2,2 Go;1500;2253;Mo;10;2026-12-16;;mci;
+CI;ci_mtn;data;Pack Internet 3 Go;2000;3072;Mo;30;2026-12-16;;mci;
+CI;ci_mtn;data;Pack Internet 3,7 Go;2500;3789;Mo;30;2026-12-16;;mci;
+CI;ci_mtn;data;Pack Internet 7,4 Go;5000;7578;Mo;30;2026-12-16;;mci;
+CI;ci_mtn;data;Pack Internet 20 Go;10000;20480;Mo;30;2026-12-16;;mci;
+CI;ci_mtn;data;Pack Internet 30 Go;15000;30720;Mo;30;2026-12-16;;mci;
+CI;ci_mtn;data;Pack Internet 45 Go;20000;46080;Mo;30;2026-12-16;;mci;
+CI;ci_moov;data;Forfait Classic 1 Go;750;1024;Mo;7;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 1,5 Go;1000;1536;Mo;5;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 2,5 Go;1500;2560;Mo;10;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 3 Go;2000;3072;Mo;30;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 7,4 Go;4900;7578;Mo;30;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 20 Go;9900;20480;Mo;30;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 30 Go;14900;30720;Mo;30;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 45 Go;19900;46080;Mo;30;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 150 Go;24000;153600;Mo;30;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 300 Go;29000;307200;Mo;30;2026-12-16;;vci;
+CI;ci_moov;data;Forfait Classic 400 Go;39000;409600;Mo;30;2026-12-16;;vci;
+TG;tg_yas;data;Forfait data 1 Go;1000;1024;Mo;7;2023-09-21;;atg;
+TG;tg_yas;data;Forfait data 1,6 Go;1500;1638;Mo;30;2023-09-21;;atg;
+TG;tg_yas;data;Forfait data 3 Go;3000;3072;Mo;30;2023-09-21;;atg;
+TG;tg_yas;data;Forfait data 6 Go;5000;6144;Mo;30;2023-09-21;;atg;
+TG;tg_yas;data;Forfait data 20 Go;10000;20480;Mo;30;2023-09-21;;atg;
+TG;tg_yas;data;Forfait data Air Fiber 60 Go;15000;61440;Mo;30;2023-09-21;;atg;
+TG;tg_moov;data;Forfait data 1,5 Go;1000;1500;Mo;7;2023-09-21;;atg;
+TG;tg_moov;data;Forfait data 6 Go · 10 jours;2500;6000;Mo;10;2023-09-21;;atg;
+TG;tg_moov;data;Forfait data 6 Go · 30 jours;4500;6000;Mo;30;2023-09-21;;atg;
+TG;tg_moov;data;Forfait data 15 Go;5000;15000;Mo;15;2023-09-21;;atg;
+TG;tg_moov;data;Forfait data 30 Go;9000;30000;Mo;30;2023-09-21;;atg;
+TG;tg_moov;data;Forfait data 75 Go;15000;75000;Mo;30;2023-09-21;;atg;
+NE;ne_airtel;data;Forfait internet 1 Go;1000;1024;Mo;7;2026-12-16;;ane;
+NE;ne_airtel;data;Forfait internet 3 Go;2000;3072;Mo;7;2026-12-16;;ane;
+NE;ne_airtel;data;Forfait internet 5 Go;3000;5120;Mo;7;2026-12-16;;ane;
+NE;ne_airtel;data;Forfait internet 2 Go;2000;2048;Mo;30;2026-12-16;;ane;
+NE;ne_airtel;data;Forfait internet 6 Go;5000;6144;Mo;30;2026-12-16;;ane;
+NE;ne_airtel;data;Forfait internet 16 Go;10000;16384;Mo;30;2026-12-16;;ane;
+NE;ne_airtel;data;Forfait internet 40 Go;20000;40960;Mo;30;2026-12-16;;ane;
+NE;ne_moov;data;Forfait internet 1,2 Go;1000;1229;Mo;7;2026-12-16;;ane;
+NE;ne_moov;data;Forfait internet 3 Go;2000;3072;Mo;7;2026-12-16;;ane;
+NE;ne_moov;data;Forfait internet 5,2 Go;3000;5325;Mo;7;2026-12-16;;ane;
+NE;ne_moov;data;Forfait internet 2 Go;2000;2048;Mo;30;2026-12-16;;ane;
+NE;ne_moov;data;Forfait internet 6,2 Go;5000;6349;Mo;30;2026-12-16;;ane;
+NE;ne_moov;data;Forfait internet 17 Go;10000;17408;Mo;30;2026-12-16;;ane;
+NE;ne_moov;data;Forfait internet 42 Go;20000;43008;Mo;30;2026-12-16;;ane;
+ML;orange;voix;Appel national, tous réseaux;81;1;min;0;2000-01-01;Avant le 05/06/2026 (date de début inconnue);mk;Attention : la page d'aide « tarifs prépayés » d'Orange affiche encore 81 F/min
+ML;orange;voix;Appel national, tous réseaux;75;1;min;0;2026-06-05;;ov;Attention : la page d'aide « tarifs prépayés » d'Orange affiche encore 81 F/min
+ML;orange;sms;SMS national, tous réseaux;10;1;SMS;0;2026-12-16;;ov;
+ML;moov;voix;Appel national;81;1;min;0;2000-01-01;Avant le 06/06/2026 (date de début inconnue);mvv;
+ML;moov;voix;Appel national;75;1;min;0;2026-06-06;;mvv;
+ML;telecel;voix;Appel national, tous réseaux;72;1;min;0;2026-05-01;;tv;Facturé à la seconde : 1,2 F/s
+ML;telecel;sms;SMS national, tous réseaux;10;1;SMS;0;2026-05-01;;tv;
+SN;sn_orange;voix;Appel national, tous réseaux (offre Jamono);119,4;1;min;0;2026-03-31;En vigueur au T1 2026 (observatoire ARTP);artp;Facturé à la seconde : 1,99 F/s
+SN;sn_orange;sms;SMS national, tous réseaux;20;1;SMS;0;2026-03-31;En vigueur au T1 2026 (observatoire ARTP);artp;
+SN;sn_yas;voix;Appel national, tous réseaux;118,8;1;min;0;2026-03-31;En vigueur au T1 2026 (observatoire ARTP);artp;Facturé à la seconde : 1,98 F/s
+SN;sn_yas;sms;SMS national vers les autres réseaux;31;1;SMS;0;2026-03-31;En vigueur au T1 2026 (observatoire ARTP);artp;SMS vers Yas : 10 F
+SN;sn_expresso;voix;Appel national vers les autres réseaux;131,4;1;min;0;2026-03-31;En vigueur au T1 2026 (observatoire ARTP);artp;"2,19 F/s ; vers Expresso : 1,99 F/s (119,4 F/min)"
+SN;sn_expresso;sms;SMS national, tous réseaux;26;1;SMS;0;2026-03-31;En vigueur au T1 2026 (observatoire ARTP);artp;
+TG;tg_yas;voix;Appel national (Libertis Classique);79;1;min;0;2023-09-21;Grille ARCEP Togo de septembre 2023, à confirmer;atg;Vers les numéros complices : 65 F/min
+TG;tg_yas;sms;SMS national;30;1;SMS;0;2023-09-21;Grille ARCEP Togo de septembre 2023, à confirmer;atg;
+TG;tg_moov;voix;Appel national (Moov Classic);79;1;min;0;2023-09-21;Grille ARCEP Togo de septembre 2023, à confirmer;atg;Offre Moov Privilège : 60 F/min
+TG;tg_moov;sms;SMS national;20;1;SMS;0;2023-09-21;Grille ARCEP Togo de septembre 2023, à confirmer;atg;
+NE;ne_airtel;voix;Appel national, tous réseaux (grand public);132;1;min;0;2026-12-16;En vigueur au relevé du 16/12/2026 (date de début inconnue);ane;Facturé à la seconde : 2,2 F/s
+NE;ne_airtel;sms;SMS national vers les autres réseaux;10;1;SMS;0;2026-12-16;En vigueur au relevé du 16/12/2026 (date de début inconnue);ane;SMS vers Airtel : 5 F
+BJ;bj_celtiis;voix;Appel national, tous réseaux (Pay as you Go);60;1;min;0;2026-10-30;En vigueur au 30/10/2026 (date de début inconnue);cbj;Facturé à la seconde : 1 F/s
+BJ;bj_celtiis;sms;SMS national, tous réseaux;2;1;SMS;0;2026-10-30;En vigueur au 30/10/2026 (date de début inconnue);cbj;
+BF;bf_orange;data;Forfait journalier 30 Mo;105;30;Mo;2;2026-12-16;;obf;
+BF;bf_orange;data;Forfait journalier 500 Mo;500;500;Mo;2;2026-12-16;;obf;
+BF;bf_orange;data;Forfait semaine 1000 Mo;1000;1000;Mo;7;2026-12-16;;obf;
+BF;bf_orange;data;Forfait mois 1 Go;1050;1024;Mo;30;2026-12-16;;obf;
+BF;bf_orange;data;Forfait mois 2 Go;1575;2048;Mo;30;2026-12-16;;obf;
+BF;bf_orange;data;Forfait mois 5,5 Go;4200;5632;Mo;30;2026-12-16;;obf;Aussi sur la page Forfaits internet d'Orange Burkina
+BF;bf_orange;data;Forfait mois 20 Go;10000;20480;Mo;30;2026-12-16;;obf;Aussi sur la page Forfaits internet d'Orange Burkina
+BF;bf_moov;data;Forfait 1 Go;1050;1024;Mo;30;2026-10-22;;mbf;
+BF;bf_moov;data;Forfait 1,5 Go;1050;1536;Mo;30;2026-10-22;;mbf;
+BF;bf_moov;data;Forfait 2 Go;1575;2048;Mo;30;2026-10-22;;mbf;
+BF;bf_moov;data;Forfait 4 Go;3150;4096;Mo;30;2026-10-22;;mbf;
+BF;bf_moov;data;Forfait 5 Go;2625;5120;Mo;30;2026-10-22;;mbf;
+BF;bf_moov;data;Forfait 15 Go;10500;15360;Mo;30;2026-10-22;;mbf;
+BF;bf_moov;data;Forfait 25 Go;10000;25600;Mo;30;2026-10-22;;mbf;
+BF;bf_telecel;data;Forfait jour 50 Mo;105;50;Mo;2;2026-12-16;;tbf;
+BF;bf_telecel;data;Forfait jour 250 Mo;315;250;Mo;2;2026-12-16;;tbf;
+BF;bf_telecel;data;Forfait mois 1 Go;1050;1024;Mo;30;2026-12-16;;tbf;
+BF;bf_telecel;data;Forfait mois 2 Go;1575;2048;Mo;30;2026-12-16;;tbf;
+BF;bf_telecel;data;Forfait mois 4 Go;3150;4096;Mo;30;2026-12-16;;tbf;
+BF;bf_telecel;data;Forfait mois 5,5 Go;4200;5632;Mo;30;2026-12-16;;tbf;
+BF;bf_telecel;data;Forfait mois 7,5 Go;5250;7680;Mo;30;2026-12-16;;tbf;
+BF;bf_telecel;data;Forfait mois 15 Go;10000;15360;Mo;30;2026-12-16;;tbf;
+BF;bf_orange;voix;Appel national, tous réseaux;96;1;min;0;2026-12-16;En vigueur au relevé du 16/12/2026 (date de début inconnue);obf;Facturé à la seconde : 1,6 F/s
+BF;bf_orange;sms;SMS national, tous réseaux;10,5;1;SMS;0;2026-12-16;En vigueur au relevé du 16/12/2026 (date de début inconnue);obf;Baisse de 50 % du SMS hors réseau imposée par l'ARCEP à Orange (décisions 2025-020 et 2025-027)
+BF;bf_moov;voix;Appel national, tous réseaux;96;1;min;0;2026-10-22;En vigueur au catalogue du 22/10/2026;mbf;Facturé à la seconde : 1,6 F/s
+BF;bf_moov;sms;SMS national, tous réseaux;10,5;1;SMS;0;2026-10-22;En vigueur au catalogue du 22/10/2026;mbf;"Écart : un second tableau du même catalogue indique encore 21 F vers les autres réseaux"
+BF;bf_telecel;voix;Appel national, tous réseaux;96;1;min;0;2026-02-04;En vigueur depuis le 04/02/2026 (leFaso.net, 06/02/2026);tbf;Facturé à la seconde : 1,6 F/s
+BF;bf_telecel;sms;SMS national, tous réseaux;20;1;SMS;0;2026-02-04;En vigueur depuis le 04/02/2026 (leFaso.net, 06/02/2026);tbf;
+GW;gw_orange;data;Pass 60 Mo;100;60;Mo;1;2026-12-16;;ogw;Source unique (aucune grille publiée par l'ARN-TIC)
+GW;gw_orange;data;Pass 200 Mo;200;200;Mo;1;2026-12-16;;ogw;Source unique (aucune grille publiée par l'ARN-TIC)
+GW;gw_orange;data;Pass 1 Go;500;1024;Mo;1;2026-12-16;;ogw;"Écart sur la même page : fiche à 24 h, texte « semanal » 7 jours"
+GW;gw_orange;data;Pass 1,2 Go;1000;1229;Mo;7;2026-12-16;;ogw;Source unique (aucune grille publiée par l'ARN-TIC)
+GW;gw_orange;data;Pass 3,2 Go;2500;3277;Mo;30;2026-12-16;;ogw;Source unique (aucune grille publiée par l'ARN-TIC)
+GW;gw_orange;data;Pass 8 Go;5000;8192;Mo;30;2026-12-16;;ogw;Source unique (aucune grille publiée par l'ARN-TIC)
+GW;gw_orange;data;Pass 20 Go;10000;20480;Mo;30;2026-12-16;;ogw;Source unique (aucune grille publiée par l'ARN-TIC)
+GW;gw_telecel;data;Internet 70 Mo;100;70;Mo;1;2026-12-16;;tgw;140 Mo si achat via TeleTaku (mobile money)
+GW;gw_telecel;data;Internet 220 Mo;200;220;Mo;1;2026-12-16;;tgw;650 Mo si achat via TeleTaku (mobile money)
+GW;gw_orange;voix;Appel national, tous réseaux (offre Orange Livre, 6 h-22 h);67,62;1;min;0;2026-12-16;En vigueur au relevé du 16/12/2026 (date de début inconnue);ogw;"Facturé à la seconde : 1,12 F/s ; la page cite encore MTN, à confirmer auprès de l'ARN-TIC"
+GW;gw_orange;sms;SMS national, tous réseaux;20;1;SMS;0;2026-12-16;En vigueur au relevé du 16/12/2026 (date de début inconnue);ogw;Source unique ; à confirmer auprès de l'ARN-TIC

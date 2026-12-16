@@ -1,0 +1,15 @@
+# Empreintes des pages, recréées à chaque collecte (l'historique est dans 1-donnees/collecte.csv)
+4-collecte/etat/
+
+# Fichiers système et d'éditeur
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+~$*
+.vscode/
+
+# Secrets éventuels (ne jamais les envoyer sur GitHub)
+.env
+*.key
+.claude/settings.local.json

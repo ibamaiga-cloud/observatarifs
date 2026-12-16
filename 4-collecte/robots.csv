@@ -1,0 +1,15 @@
+robot;nom;code_pays;operateur;source;url
+ane;ARCEP Niger, page Tarifs;NE;;ane;https://arcep.ne/tarifs/
+atg;ARCEP Togo, observatoire des tarifs;TG;;atg;https://arcep.tg/observatoire-2/tarifs-2/
+abj;ARCEP Bénin, encadrement tarifaire;BJ;;;https://arcep.bj/lencadrement-tarifaire/
+artp;ARTP Sénégal, observatoire des tarifs T1 2026;SN;;artp;https://artp.sn/votre-documentation/observatoire-des-tarifs-de-la-telephonie-mobile-au-premier-trimestre-2026
+oj;Orange Mali, forfaits jour;ML;orange;oj;https://www.orangemali.com/fr/offres-internet-mobile/forfaits-jour-pass-internet-petit-prix-pas-cher-petit-budget-pass.html
+os;Orange Mali, forfaits semaine;ML;orange;os;https://www.orangemali.com/fr/offres-internet-mobile/forfaits-semaine-forfaits-pass-internet-petit-prix-pas-cher-petit-budget-pass.html
+om;Orange Mali, forfaits mois;ML;orange;om;https://www.orangemali.com/fr/offres-internet-mobile/forfaits-mois-petit-budget-rapide-debit-rapidite-4g.html
+ov;Orange Mali, tickets prépayés;ML;orange;ov;https://www.orangemali.com/fr/offres-mobiles-prepayes/tickets-prepayees.html
+tc;Telecel Mali, offres mobiles;ML;telecel;tc;https://www.telecelmali.com/pricing/offres-mobiles/
+tv;Telecel Mali, solutions prépayées;ML;telecel;tv;https://www.telecelmali.com/pricing/solutions-prepayees/
+oci;Orange Côte d'Ivoire, pass internet;CI;ci_orange;oci;https://www.orange.ci/fr/les-pass-internet.html
+mci;MTN Côte d'Ivoire, packs internet;CI;ci_mtn;mci;https://www.mtn.ci/deal/packs-internet/
+vci;Moov Africa Côte d'Ivoire, forfaits internet;CI;ci_moov;vci;https://www.moov-africa.ci/espace-particulier/forfaits-internet-classics/
+cbj;Celtiis Bénin, Pay as you Go;BJ;bj_celtiis;cbj;https://www.celtiis.bj/particuliers/mobile/pay-as-you-go/
