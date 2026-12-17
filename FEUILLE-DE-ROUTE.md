@@ -19,8 +19,9 @@ Proposition au 16/12/2026, à ajuster. Les priorités vont de 1 (d'abord) à 3.
 
 ## Étape 3 : collecte automatique (première version le 16/12/2026)
 
-- Fait : 37 robots (`4-collecte/robots.csv`) : 6 pages de régulateurs et 31 d'opérateurs, dont 22 ajoutées le 17/12/2026 pour l'internet fixe et le mobile money. Le script `4-collecte/collecter.ps1` lit chaque page et note dans `1-donnees/collecte.csv` les montants ou documents apparus et disparus. Le tableau de bord l'affiche dans l'écran Robots et dans les alertes.
+- Fait : 39 robots (`4-collecte/robots.csv`) : 6 pages de régulateurs et 33 d’opérateurs, dont 22 ajoutées le 17/12/2026 pour l’internet fixe et le mobile money, et 2 publications Facebook de Moov Mali lues par Agent Reach. Le script `4-collecte/collecter.ps1` lit chaque page et note dans `1-donnees/collecte.csv` les montants ou documents apparus et disparus. Le tableau de bord l'affiche dans l'écran Robots et dans les alertes.
 - Fait : les robots ne modifient jamais `releves.csv`. Un changement signalé est vérifié puis saisi et validé (exigence F-34).
+- Fait (17/12/2026) : tableau de bord statistique du marché malien, T1 2023 à T2 2026 (chiffre d'affaires, investissements, abonnés fixe, mobile, internet et mobile money, effectifs). `4-collecte/extraire-statistiques.ps1` lit les classeurs trimestriels « Données Opérateur Tn_aa.xlsx » déposés dans `1-donnees/statistiques` et écrit `1-donnees/indicateurs.csv` ; il signale les chiffres révisés ou inchangés d'un trimestre à l'autre. Les formulaires bruts des opérateurs (Word, PDF, autres Excel) ne sont pas encore exploités.
 - Fait : collecte programmée chaque lundi à 8 h sur cet ordinateur (tâche Windows « Observatoire tarifaire - collecte hebdomadaire », installée le 16/12/2026, premier lancement le 21/12/2026).
 - Fait : Orange Mali. Son serveur répond par intermittence (le robot fait 3 essais) et ses prix sont lus à la source du catalogue (getvariantprices.jsp) : les 11 forfaits data correspondent à releves.csv.
 - Fait (17/12/2026) : lecture du contenu des PDF (observatoire de l'ARTP, tableau de bord de l'ARCEP Bénin, robot `abjt`). Chaque ligne chiffrée qui change est signalée.

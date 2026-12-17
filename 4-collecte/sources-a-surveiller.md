@@ -54,10 +54,10 @@ Deux indicateurs ajoutés : l'abonnement internet fixe le moins cher de chaque o
 | `fsn` | Orange Sénégal, Internet et Fixe | relevé : Fibre Kheweul 50 Mb/s à 14 900 F/mois (marquée « En promo ») |
 | `ttgw` | Telecel Guinée-Bissau, TeleTaku | non relevé : grille non lisible |
 
-Depuis le 2 novembre 2026, la BCEAO rend gratuits les transferts entre opérateurs jusqu'à 8 000 FCFA par jour (au plus 0,8 % au-delà). Aucune page en ligne trouvée pour l'internet fixe au Niger et en Guinée-Bissau, ni pour la fibre Moov Mali : son prix (Fibre Fi Beti 30 Mb/s à 15 000 F/mois) vient des publications Facebook de Moov, qu'aucun robot ne peut lire. Au Mali restent introuvables le SMS à l'unité de Moov (seulement des forfaits) et le tarif actuel de Moov Money. Telecel Mali ne propose ni mobile money ni internet fixe (indication de l'utilisateur, 17/12/2026).
+Depuis le 2 novembre 2026, la BCEAO rend gratuits les transferts entre opérateurs jusqu'à 8 000 FCFA par jour (au plus 0,8 % au-delà). Aucune page en ligne trouvée pour l'internet fixe au Niger et en Guinée-Bissau, ni pour la fibre Moov Mali : son prix (Fibre Fi Beti 30 Mb/s à 15 000 F/mois) vient d’Ne publication Facebook de Moov, surveillée depuis le 17/12/2026 par le robot fmfb (comme la baisse de la voix, robot mvvfb). Au Mali restent introuvables le SMS à l'unité de Moov (seulement des forfaits) et le tarif actuel de Moov Money. Telecel Mali ne propose ni mobile money ni internet fixe (indication de l'utilisateur, 17/12/2026).
 
 ## Points d'attention pour l'automatisation
 
-- Plusieurs sources sont des PDF (ARTP, ARCEP Bénin) : leur contenu est lu depuis le 17/12/2026. Les images (Moov Mali sur Facebook) restent en relevé manuel.
+- Plusieurs sources sont des PDF (ARTP, ARCEP Bénin) : leur contenu est lu depuis le 17/12/2026. Un PDF scanné (moins de 3 lignes chiffrées en texte) est lu par la reconnaissance de caractères de Windows, en français, sur ses 20 premières pages ; elle confond parfois 0 et O, à vérifier avant toute saisie. Les publications Facebook se lisent avec Agent Reach (`agent-reach read`, installé dans ~/.local/bin) : une publication à la fois, sans les commentaires ; le fil d’Ne page n’est pas lisible. Les prix publiés en image (grille internet Moov Mali) restent en relevé manuel.
 - Certaines pages se chargent mal ou redirigent en boucle (orange.bf) : le robot doit signaler l'erreur, pas inventer.
 - Chaque prix collecté par un robot passe par la file de validation avant d'entrer dans la base de référence.

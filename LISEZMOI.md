@@ -1,4 +1,4 @@
-# Observatoire tarifaire – Veille des tarifs télécoms Mali / UEMOA
+# Observatoire du marché des télécoms – Mali / UEMOA (tarifs, marché, statistiques)
 
 Mis à jour le 16/12/2026.
 

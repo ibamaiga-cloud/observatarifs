@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Observatoire des tarifs télécoms UEMOA</title>
+<title>Observatoire du marché des télécoms UEMOA</title>
 <meta name="claude:search" content="Prototype d'application web de veille des tarifs des services de communications électroniques au Mali et dans l'UEMOA. On y compare l'appel, le SMS et le Go de data entre les huit pays et leurs opérateurs, suit l'historique des prix, consulte le catalogue des offres, saisit et valide des tarifs et suit des robots de collecte. Tableau de bord de régulateur à onglets, bandeau bleu profond aux couleurs bleu ciel et rouge du régulateur avec une échelle des prix par pays, tableaux réglés et courbes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,11 +51,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--lime)}
 .who select{width:auto;min-height:40px;background:transparent;color:#fff;border-color:rgba(205,238,252,.35)}
 .who option{color:#0f1b18}
-nav#nav{display:flex;gap:4px 22px;margin-top:18px;overflow-x:auto;border-bottom:1px solid rgba(205,238,252,.18)}
-nav#nav a{flex:none;color:rgba(255,255,255,.78);text-decoration:none;padding:12px 0;font-weight:500;border-bottom:3px solid transparent}
-nav#nav a:hover{color:#fff}
-nav#nav a[aria-current]{color:#fff;border-bottom-color:#00adef}
-nav#nav b{background:var(--coral);color:#1b0b07;border-radius:10px;padding:0 7px;font-size:13px;margin-left:6px}
+nav#nav,nav#nav2{display:flex;gap:4px 26px;margin-top:18px;overflow-x:auto;border-bottom:1px solid rgba(205,238,252,.18)}
+nav#nav a,nav#nav2 a{flex:none;display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,.78);text-decoration:none;padding:12px 0;font-weight:500;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+nav#nav svg,nav#nav2 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+nav#nav a:hover,nav#nav2 a:hover{color:#fff;border-bottom-color:rgba(0,173,239,.45)}
+nav#nav a[aria-current],nav#nav2 a[aria-current]{color:#fff;border-bottom-color:#00adef}
+nav#nav b,nav#nav2 b{background:var(--coral);color:#1b0b07;border-radius:10px;padding:0 7px;font-size:13px;margin-left:6px}
 #hero{padding-top:28px}
 #hero[hidden]{display:none}
 #hero .sub{color:var(--lime);opacity:.85;margin:0 0 22px}
@@ -155,9 +156,21 @@ ul.al li.w::before{background:var(--coral)}
 .tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 .tip b{float:right;margin-left:14px;font-variant-numeric:tabular-nums}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:4px 0 0}
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0 20px}
+.kp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.kp span{font-size:14px;color:var(--mut)}.kp b{font-size:22px;font-variant-numeric:tabular-nums}.kp small{font-size:13px;color:var(--mut)}
+.kp[aria-pressed=true]{border-color:#00adef;box-shadow:inset 0 -3px 0 #00adef}
+.var{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg.clair{background:var(--soft)}.seg.clair button{color:var(--ink)}.seg.clair button[aria-pressed=true]{background:#05324f;color:#fff}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
 
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;margin-top:24px}
+footer{background:var(--g);color:rgba(255,255,255,.78);font-size:14px;margin-top:24px;border-bottom:4px solid #00adef;padding-top:0}
+footer nav#nav2{margin-top:0;margin-bottom:14px}
+footer button.alt{color:#fff;border-color:rgba(205,238,252,.4)}
+footer button.alt:hover{border-color:#fff}
+footer .pied{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+footer .pied>div:first-child{display:flex;flex-direction:column;gap:4px}
+footer .pied .acts{margin:0 0 0 auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}
  .row{grid-template-columns:minmax(0,1fr) 6.5em}.row .bar{grid-column:1/-1;grid-row:2}
  .lr{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.lr .tr{grid-column:1/-1;grid-row:2}
@@ -171,18 +184,18 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;margin-t
  <div class="in">
   <div class="bar1">
    <div class="brand"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="21" width="5" height="9" rx="2" fill="#00adef"/><rect x="11" y="15" width="5" height="15" rx="2" fill="#00adef"/><rect x="19" y="9" width="5" height="21" rx="2" fill="#00adef"/><rect x="27" y="3" width="5" height="27" rx="2" fill="#ed1c24"/></svg>
-    <div><h1>Observatoire des tarifs télécoms</h1><p>Mali et espace UEMOA</p></div></div>
+    <div><h1>Observatoire du marché des télécoms</h1><p>Mali et espace UEMOA</p></div></div>
    <div class="who"><label for="role">Connecté en tant que</label>
     <select id="role"><option value="valideur">Valideur</option><option value="analyste">Analyste</option><option value="lecteur">Lecteur</option></select></div>
   </div>
   <nav id="nav" aria-label="Sections">
-   <a href="#tableau">Tableau de bord</a><a href="#catalogue">Catalogue</a><a href="#validation">Validation</a><a href="#saisie">Saisie et import</a><a href="#robots">Robots</a><a href="#journal">Journal</a>
+   <a href="#tableau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Tableau de bord des tarifs</a><a href="#statistique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Tableau de bord statistique</a><a href="#robots"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9.5 13h0M14.5 13h0M3 13v2M21 13v2"/></svg>Robots</a><a href="#journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/></svg>Journal</a>
   </nav>
  </div>
 </header>
 <section id="hero" class="band" hidden><div class="in" id="heroin"></div></section>
 <main class="band"><div class="in" id="view"></div></main>
-<footer class="band"><div class="in acts"><span id="dsrc"></span><span>Les validations faites ici restent dans votre navigateur jusqu'à leur report dans releves.csv.</span><button class="alt" data-act="reload">Relire les fichiers CSV</button><button class="alt" data-act="reset">Tout réinitialiser</button></div></footer>
+<footer class="band"><nav id="nav2" class="in" aria-label="Gestion des tarifs"><a href="#catalogue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Catalogue</a><a href="#validation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Validation</span></a><a href="#saisie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>Saisie et import</a></nav><div class="in pied"><div><span id="dsrc"></span><span>Les validations faites ici restent dans votre navigateur jusqu’à leur report dans releves.csv.</span></div><div class="acts"><button class="alt" data-act="reload">Relire les fichiers CSV</button><button class="alt" data-act="reset">Tout réinitialiser</button></div></div></footer>
 <script>
 {
 const OPS={},SRC={};
@@ -291,6 +304,7 @@ async function fetchAll(){
  for(const d of DIRS){
   try{const t={};for(const f of FILES){const r=await fetch(d+f+'.csv',{cache:'no-store'});if(!r.ok)throw 0;t[f]=await r.text()}
    try{const r=await fetch(d+'collecte.csv',{cache:'no-store'});t.collecte=r.ok?await r.text():''}catch(e){t.collecte=''}
+   try{const r=await fetch(d+'indicateurs.csv',{cache:'no-store'});t.indicateurs=r.ok?await r.text():''}catch(e){t.indicateurs=''}
    return {texts:t,from:d}}catch(e){}
  }
  return null;
@@ -303,6 +317,7 @@ function useData(texts,from){
  COL=parseCSV(texts.collecte||'').filter(r=>r.robot&&/^\d{4}-\d{2}-\d{2}/.test(r.date)).sort((a,b)=>b.date.localeCompare(a.date));
  const seen={};ROB=[];for(const r of COL)if(!seen[r.robot]){seen[r.robot]=1;ROB.push(r)}
  ROB.sort((a,b)=>(a.code_pays+a.nom).localeCompare(b.code_pays+b.nom,'fr'));
+ STAT=parseCSV(texts.indicateurs||'').filter(r=>IS[r.indicateur]&&/^\d{4}$/.test(r.annee)).map(r=>({op:r.operateur,seg:r.segment,ind:r.indicateur,q:r.annee+r.trimestre,v:num(r.valeur)})).filter(r=>isFinite(r.v));
  try{localStorage.setItem(KEY+'-csv',JSON.stringify(texts))}catch(e){}
 }
 async function loadData(){
@@ -618,6 +633,54 @@ V.robots=()=>{
  <p class="small mut">Pour lancer une collecte : clic droit sur <code>4-collecte/collecter.ps1</code>, puis « Exécuter avec PowerShell ». Revenez ensuite ici et cliquez sur « Relire les fichiers CSV ».</p>`;
 };
 
+// ---- Tableau de bord statistique : 1-donnees/indicateurs.csv (statistiques trimestrielles des opérateurs, Mali) ----
+const IS={ca:{n:"Chiffre d'affaires",u:'FCFA',seg:1},parc_mobile:{n:'Abonnés mobile',u:'abonnés'},internet_mobile:{n:'Internet mobile',u:'abonnés'},internet_fixe:{n:'Internet fixe',u:'abonnés'},parc_fixe:{n:'Téléphonie fixe',u:'abonnés'},mobile_money:{n:'Mobile money',u:'comptes'},investissements:{n:'Investissements',u:'FCFA',seg:1},effectifs:{n:'Effectifs',u:'salariés'}};
+let STAT=[];H.st='ca';
+const qLab=q=>q.replace(/^(\d{4})T(\d)$/,'T$2 $1');
+const big=(v,u,c)=>u==='FCFA'?`${fmt(v/1e9,1)} Mds${c?'':' FCFA'}`:v>=1e6?`${fmt(v/1e6,2)} M ${u}`:`${fmt(v)} ${u}`;
+const stQs=()=>[...new Set(STAT.map(r=>r.q))].sort();
+// valeur d'un indicateur : un opérateur (ou tous), un trimestre, un segment (ou la somme des segments)
+const stV=(ind,q,op,seg)=>{const xs=STAT.filter(r=>r.ind===ind&&r.q===q&&(!op||r.op===op)&&(!seg||r.seg===seg));return xs.length?xs.reduce((a,r)=>a+r.v,0):null};
+const stOps=ind=>['orange','moov','telecel'].filter(o=>STAT.some(r=>r.ind===ind&&r.op===o&&r.v));
+const pcs=(a,b)=>a&&b!=null?`<span class="var">${b>=a?'+':'−'}${fmt(Math.abs(b/a-1)*100,1)} %</span>`:'—';
+function qChart(ind){
+ const qs=stQs(),ops=stOps(ind),u=IS[ind].u;
+ const W=Math.max(300,$('view').clientWidth||900),sm=W<560,T=14,B=30,L=sm?46:58,R=sm?12:150,Hh=320;
+ const ser=ops.map(o=>({o,n:OPS[o]?.n||o,c:OPS[o]?.c||'#5b6b7f',pts:qs.map(q=>[q,stV(ind,q,o)]).filter(p=>p[1]!=null)}));
+ const all=ser.flatMap(s=>s.pts.map(p=>p[1]));if(!all.length)return '<p class="empty">Aucune donnée.</p>';
+ const sc=u==='FCFA'?1e9:Math.max(...all)>=1e6?1e6:1,su=u==='FCFA'?'Mds':sc===1e6?'M':'';
+ let hi=Math.max(...all)/sc*1.08;const raw=hi/4,mag=10**Math.floor(Math.log10(raw||1)),st=[1,2,5,10].find(m=>m*mag>=raw)*mag;hi=Math.ceil(hi/st)*st;
+ const X=i=>L+i*(W-L-R)/Math.max(1,qs.length-1),Y=v=>T+(hi-v/sc)/hi*(Hh-T-B);
+ const yt=[];for(let v=0;v<=hi+1e-9;v+=st)yt.push(v);
+ const ends=ser.map(s=>({s,y:Y(s.pts[s.pts.length-1][1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<18)ends[i].y=ends[i-1].y+18;
+ return `<div class="chart"><svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(IS[ind].n)} par opérateur et par trimestre">
+  ${yt.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v*sc)}" y2="${Y(v*sc)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v*sc)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${fmt(v,st<1?1:0)}${su?' '+su:''}</text>`).join('')}
+  ${qs.map((q,i)=>(sm?i%4===0:i%2===0)?`<text x="${X(i)}" y="${Hh-8}" text-anchor="middle" font-size="13" fill="var(--mut)">${qLab(q)}</text>`:'').join('')}
+  ${ser.map(s=>`<path d="${s.pts.map((p,i)=>`${i?'L':'M'}${X(qs.indexOf(p[0]))},${Y(p[1])}`).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round"/>${s.pts.map(p=>`<circle cx="${X(qs.indexOf(p[0]))}" cy="${Y(p[1])}" r="3.5" fill="${s.c}"><title>${esc(s.n)}, ${qLab(p[0])} : ${big(p[1],u)}</title></circle>`).join('')}`).join('')}
+  ${sm?'':ends.map(e=>`<text x="${W-R+10}" y="${e.y+5}" font-size="14" fill="var(--ink)">${esc(OPS[e.s.o]?.s||e.s.n)}</text>`).join('')}
+ </svg></div><div class="legend">${ser.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>`;
+}
+V.statistique=()=>{
+ if(!STAT.length)return `<h2>Tableau de bord statistique</h2><div class="msg">Le fichier <code>1-donnees/indicateurs.csv</code> est introuvable. Lancez <code>4-collecte/extraire-statistiques.ps1</code> pour le créer à partir des classeurs trimestriels déposés dans <code>1-donnees/statistiques</code>.</div>`;
+ const qs=stQs(),q=qs[qs.length-1],qp=qs[qs.length-2],qa=qs[qs.length-5],ind=H.st,u=IS[ind].u,ops=stOps(ind);
+ const kp=k=>{const v=stV(k,q);return `<button class="kp" data-act="st" data-id="${k}" aria-pressed="${ind===k}"><span>${IS[k].n}</span><b>${v==null?'—':big(v,IS[k].u)}</b><small>sur un an : ${pcs(stV(k,qa),v)}</small></button>`};
+ const tot=stV(ind,q),segs=IS[ind].seg?[...new Set(STAT.filter(r=>r.ind===ind&&r.q===q).map(r=>r.seg))]:[];
+ return `<h2>Tableau de bord statistique</h2><p class="mut">Marché des télécommunications au Mali, ${qLab(qs[0])} à ${qLab(q)}. Source : statistiques trimestrielles transmises par les opérateurs (${STAT.length} valeurs).</p>
+ <div class="kps">${['ca','parc_mobile','internet_mobile','mobile_money'].map(kp).join('')}</div>
+ <div class="seg clair" role="group" aria-label="Indicateur affiché">${Object.entries(IS).map(([k,s])=>`<button data-act="st" data-id="${k}" aria-pressed="${ind===k}">${s.n}</button>`).join('')}</div>
+ <h3>${IS[ind].n} par opérateur</h3>${qChart(ind)}
+ <h3>${qLab(q)} : répartition et évolution${u==='FCFA'?' (montants en FCFA)':''}</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Opérateur</th>${segs.map(s=>`<th class="n">${esc(s)}</th>`).join('')}<th class="n">Total</th><th class="n">Part</th><th class="n">Sur un trimestre</th><th class="n">Sur un an</th></tr></thead><tbody>
+ ${ops.map(o=>{const v=stV(ind,q,o);return `<tr><td>${opCell(o)}</td>${segs.map(s=>`<td class="n">${stV(ind,q,o,s)==null?'—':big(stV(ind,q,o,s),u,1)}</td>`).join('')}<td class="n"><strong>${v==null?'—':big(v,u,1)}</strong></td><td class="n">${v!=null&&tot?fmt(v/tot*100,1)+' %':'—'}</td><td class="n">${pcs(stV(ind,qp,o),v)}</td><td class="n">${pcs(stV(ind,qa,o),v)}</td></tr>`}).join('')}
+ <tr><td><strong>Marché</strong></td>${segs.map(s=>`<td class="n">${big(stV(ind,q,null,s),u,1)}</td>`).join('')}<td class="n"><strong>${big(tot,u,1)}</strong></td><td class="n">100 %</td><td class="n">${pcs(stV(ind,qp),tot)}</td><td class="n">${pcs(stV(ind,qa),tot)}</td></tr>
+ </tbody></table></div>
+ <h3>Points à vérifier dans les données transmises</h3><ul class="small">
+  <li>T3 2024, Orange : chiffre d'affaires identique, à l'arrondi près, à celui du T4 2023 (Mobile, Internet et Fixe) ; la baisse apparente du marché ce trimestre-là en découle sans doute.</li>
+  <li>T3 2025, Orange, téléphonie fixe : le nombre d'abonnés diffère entre le classeur du trimestre et celui du T4 2025.</li>
+  <li>T2 2026, Orange : abonnés internet fixe et mobile inchangés depuis le T1 2026 ; téléphonie fixe inchangée entre T3 et T4 2025.</li>
+  <li>T4 2023, Moov : chiffre d'affaires du fixe identique au T3 2023.</li>
+ </ul>`;
+};
 V.journal=()=>`<h2>Journal d'audit</h2><p class="mut">Toutes les saisies, validations, rejets et collectes, du plus récent au plus ancien.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Auteur</th><th>Action</th></tr></thead><tbody>
  ${S.log.map(l=>`<tr><td>${dfr(l.at)}</td><td>${esc(l.who)}</td><td>${esc(l.what)}</td></tr>`).join('')}
@@ -626,8 +689,8 @@ V.journal=()=>`<h2>Journal d'audit</h2><p class="mut">Toutes les saisies, valida
 let lastKey='';
 function render(){
  let v=location.hash.slice(1);if(!V[v])v='tableau';
- for(const a of $('nav').querySelectorAll('a')){const on=a.getAttribute('href')==='#'+v;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
- const va=$('nav').querySelector('a[href="#validation"]');va.innerHTML='Validation'+(S.queue.length?`<b>${S.queue.length}</b>`:'');
+ for(const a of document.querySelectorAll('#nav a,#nav2 a')){const on=a.getAttribute('href')==='#'+v;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ const va=document.querySelector('#nav2 a[href="#validation"]');va.querySelector('span').innerHTML='Validation'+(S.queue.length?`<b>${S.queue.length}</b>`:'');
  const key=v+'|'+H.pays+'|'+H.sv,vw=$('view'),hero=$('hero');
  $('dsrc').textContent=DATA?`Données : ${DATA.from}, ${DATA.n} lignes lues le ${dfr(DATA.at)}.`:'Données non chargées.';
  for(const k in CH)delete CH[k];
@@ -714,6 +777,7 @@ document.addEventListener('click',e=>{
  else if(a==='hist'){sel=id;if(location.hash!=='#catalogue')location.hash='catalogue';else render();setTimeout(()=>$('hist')?.scrollIntoView({block:'start'}),0)}
  else if(a==='closehist'){sel=null;render()}
  else if(a==='sv'){H.sv=id;render()}
+ else if(a==='st'){H.st=id;render()}
  else if(a==='ok'||a==='no')decide(id,a==='ok');
  else if(a==='imp')doImport();
  else if(a==='tpl')copy(tpl(),'tplmsg');

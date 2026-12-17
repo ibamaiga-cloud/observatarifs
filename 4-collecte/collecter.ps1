@@ -34,9 +34,47 @@ function Get-LignesPdf([string]$url) {
     & $pdftotext -layout -enc UTF-8 $tmp $txt
     if ($LASTEXITCODE) { throw "pdftotext a échoué ($LASTEXITCODE)" }
     $nom = [Uri]::UnescapeDataString(([Uri]$url).Segments[-1])
-    [IO.File]::ReadAllLines($txt, [Text.Encoding]::UTF8) | ForEach-Object { ($_ -replace '\s+', ' ').Trim() } | Where-Object { $_ -match '\d' } |
+    $brut = [IO.File]::ReadAllLines($txt, [Text.Encoding]::UTF8)
+    # Moins de 3 lignes chiffrées : sans doute un scan, lu par la reconnaissance de caractères de Windows
+    if (@($brut | Where-Object { $_ -match '\d' }).Count -lt 3) { $brut = @(Get-LignesOcr $tmp); $nom += ' (scan)' }
+    $brut | ForEach-Object { ($_ -replace '\s+', ' ').Trim() } | Where-Object { $_ -match '\d' } |
       ForEach-Object { $l = "PDF $nom · $_"; if ($l.Length -gt 200) { $l.Substring(0,200) } else { $l } } | Select-Object -Unique
   } finally { Remove-Item $tmp, $txt -ErrorAction SilentlyContinue }
+}
+
+# Reconnaissance de caractères (PDF scannés) : celle de Windows 10/11, en français, sans rien installer.
+# Chaque page est rendue en image (Windows.Data.Pdf) puis lue (Windows.Media.Ocr). Lignes rendues dans l'ordre lu.
+# shortcut: 20 premières pages seulement, augmenter si un rapport scanné surveillé est plus long
+function Get-LignesOcr([string]$chemin) {
+  if (-not $script:ocr) {
+    Add-Type -AssemblyName System.Runtime.WindowsRuntime
+    $null = [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime]
+    $null = [Windows.Data.Pdf.PdfDocument, Windows.Data.Pdf, ContentType = WindowsRuntime]
+    $null = [Windows.Storage.Streams.InMemoryRandomAccessStream, Windows.Storage.Streams, ContentType = WindowsRuntime]
+    $null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Graphics, ContentType = WindowsRuntime]
+    $null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]
+    $null = [Windows.Globalization.Language, Windows.Globalization, ContentType = WindowsRuntime]
+    $m = [WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 }
+    $moteur = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new('fr-FR'))
+    if (-not $moteur) { throw 'reconnaissance de caractères en français absente de Windows' }
+    $script:ocr = @{
+      op = $m | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' } | Select-Object -First 1
+      ac = $m | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncAction' } | Select-Object -First 1
+      moteur = $moteur
+    }
+  }
+  $o = $script:ocr
+  $attendre = { param($tache, $type) $k = $o.op.MakeGenericMethod($type).Invoke($null, @($tache)); $k.Wait() | Out-Null; $k.Result }
+  $fic = & $attendre ([Windows.Storage.StorageFile]::GetFileFromPathAsync($chemin)) ([Windows.Storage.StorageFile])
+  $doc = & $attendre ([Windows.Data.Pdf.PdfDocument]::LoadFromFileAsync($fic)) ([Windows.Data.Pdf.PdfDocument])
+  for ($i = 0; $i -lt [Math]::Min($doc.PageCount, 20); $i++) {
+    $flux = New-Object Windows.Storage.Streams.InMemoryRandomAccessStream
+    $rendu = New-Object Windows.Data.Pdf.PdfPageRenderOptions; $rendu.DestinationWidth = 2400
+    $k = $o.ac.Invoke($null, @($doc.GetPage($i).RenderToStreamAsync($flux, $rendu))); $k.Wait() | Out-Null
+    $dec = & $attendre ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($flux)) ([Windows.Graphics.Imaging.BitmapDecoder])
+    $bmp = & $attendre ($dec.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
+    (& $attendre ($o.moteur.RecognizeAsync($bmp)) ([Windows.Media.Ocr.OcrResult])).Lines | ForEach-Object { $_.Text }
+  }
 }
 
 function Get-Texte([string]$html) {
@@ -71,7 +109,23 @@ function Get-PrixCatalogue([string]$html, [string]$url) {
   $out
 }
 
-function Get-Empreinte([string]$html, [string[]]$prixExtra = @()) {
+# Publications Facebook : illisibles par simple requête, lues par Agent Reach (agent-reach read).
+# Le fil d'une page n'est pas lisible sans compte : un robot vise une publication précise.
+$agentReach = (Get-Command agent-reach.exe -ErrorAction SilentlyContinue).Source
+if (-not $agentReach) { $agentReach = @("$env:USERPROFILE\.local\bin\agent-reach.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1 }
+function Get-TexteFacebook([string]$url) {
+  if (-not $agentReach) { throw 'Agent Reach introuvable, publication Facebook non lue' }
+  $enc = [Console]::OutputEncoding; [Console]::OutputEncoding = [Text.Encoding]::UTF8
+  try { $o = & $agentReach read $url | Out-String } finally { [Console]::OutputEncoding = $enc }
+  $j = $o | ConvertFrom-Json
+  if (-not $j.ok) { throw "Agent Reach : $($j.error.code) $($j.error.message)" }
+  # Images et adresses des liens retirées : elles changent à chaque lecture.
+  # Les commentaires des internautes (après « All reactions: ») sont écartés : leurs prix ne sont pas ceux de l'opérateur.
+  $t = ($j.items | ForEach-Object { $_.text }) -join "`n" -replace '!\[[^\]]*\]\([^)]*\)', '' -replace '\]\([^)]*\)', ']'
+  $t -replace '(?s)\n\s*(All reactions|Toutes les réactions)\s*:.*$', ''
+}
+
+function Get-Empreinte([string]$html, [string[]]$prixExtra = @(), [switch]$prixSeuls) {
   $texte  = Get-Texte $html
   $lignes = $texte -split "`n"
   $prix = @($prixExtra | Where-Object { $_ })
@@ -84,7 +138,7 @@ function Get-Empreinte([string]$html, [string[]]$prixExtra = @()) {
     }
   }
   $pdf = [regex]::Matches($html, '(?i)(?:href|src)="([^"]+\.pdf)"') | ForEach-Object { 'DOC ' + [Uri]::UnescapeDataString($_.Groups[1].Value) }
-  if (@($prix).Count -ge 3) { $mode = 'prix'; $corps = $prix }
+  if (@($prix).Count -ge 3 -or $prixSeuls) { $mode = 'prix'; $corps = $prix }
   else { $mode = 'texte'; $corps = $lignes | Where-Object { $_.Length -ge 4 } | ForEach-Object { 'TXT ' + $(if ($_.Length -gt 160) { $_.Substring(0,160) } else { $_ }) } }
   [pscustomobject]@{ mode = $mode; lignes = @(@($corps) + @($pdf) | Select-Object -Unique) ; nprix = @($prix).Count; npdf = @($pdf).Count }
 }
@@ -100,6 +154,9 @@ foreach ($r in $robots) {
     if ($r.url -match '(?i)\.pdf$') {
       # Robot pointé directement sur un PDF : son contenu est lu plus bas
       $e = [pscustomobject]@{ mode = 'pdf'; lignes = @(); nprix = 0; npdf = 1 }
+    } elseif ($r.url -match '(?i)^https?://(www\.|web\.|m\.)?facebook\.com/') {
+      # Le reste de la page (commentaires, réactions) bouge sans cesse : seuls les montants comptent
+      $e = Get-Empreinte (Get-TexteFacebook $r.url) -prixSeuls
     } else {
     # Certains serveurs (Orange Mali) ne répondent pas toujours : 3 essais espacés avant de déclarer la page non lue
     $rep = $null; $essai = 0
