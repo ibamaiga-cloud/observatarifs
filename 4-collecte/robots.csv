@@ -18,7 +18,7 @@ omci;Orange Côte d'Ivoire, tarifs Orange Money;CI;ci_orange;omci;https://www.or
 mmci;Moov Africa Côte d'Ivoire, tarifs Moov Money;CI;ci_moov;mmci;https://www.moov-africa.ci/moov-money/tarifs-moov-money/
 momoci;MTN Côte d'Ivoire, tarifs MoMo;CI;ci_mtn;;https://www.mtn.ci/momo/tarifs/
 omsn;Orange Sénégal, Orange Money;SN;sn_orange;;https://www.orange.sn/orange-money
-omml;Orange Mali, tarifs Orange Money;ML;orange;;https://www.orangemali.com/fr/tarifs-orange-money.html
+omml;Orange Mali, tarifs Orange Money;ML;orange;omml;https://www.orangemali.com/fr/tarifs-orange-money.html
 asfm;ARCEP Bénin, observatoire des services financiers mobiles;BJ;;;https://arcep.bj/services-financiers-mobiles/
 fci;Orange Côte d'Ivoire, offres Fibre;CI;ci_orange;fci;https://www.orange.ci/fr/internet-fibre-et-canal-plus.html
 fmci;Moov Africa Côte d'Ivoire, offres Fibre;CI;ci_moov;;https://www.mafibremoov.ci/
@@ -35,3 +35,5 @@ ftg;Yas Togo, offres Internet Fibre;TG;tg_yas;ftg;https://selfcare.yas.tg/fr/int
 amne;Airtel Niger, tarifs Airtel Money;NE;ne_airtel;;https://www.airtel.ne/les_tarifs_de_transactions_airtel_money
 fsn;Orange Sénégal, Internet et Fixe;SN;sn_orange;fsn;https://www.orange.sn/internet
 ttgw;Telecel Guinée-Bissau, TeleTaku;GW;gw_telecel;;https://telecel.gw/mobile-money
+ffml;Orange Mali, FAQ Fibre optique;ML;orange;fml;https://www.orangemali.com/fr/faq-fibre-optique.html
+mmml;Moov Africa Malitel, tarifs Moov Money;ML;moov;;http://www.malitel.ml/particulier/Moov-Money/Pages/Les-Tarifs.aspx

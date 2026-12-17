@@ -19,7 +19,7 @@ Proposition au 16/12/2026, à ajuster. Les priorités vont de 1 (d'abord) à 3.
 
 ## Étape 3 : collecte automatique (première version le 16/12/2026)
 
-- Fait : 36 robots (`4-collecte/robots.csv`) : 6 pages de régulateurs et 30 d'opérateurs, dont 21 ajoutées le 17/12/2026 pour l'internet fixe et le mobile money. Le script `4-collecte/collecter.ps1` lit chaque page et note dans `1-donnees/collecte.csv` les montants ou documents apparus et disparus. Le tableau de bord l'affiche dans l'écran Robots et dans les alertes.
+- Fait : 38 robots (`4-collecte/robots.csv`) : 6 pages de régulateurs et 32 d'opérateurs, dont 23 ajoutées le 17/12/2026 pour l'internet fixe et le mobile money. Le script `4-collecte/collecter.ps1` lit chaque page et note dans `1-donnees/collecte.csv` les montants ou documents apparus et disparus. Le tableau de bord l'affiche dans l'écran Robots et dans les alertes.
 - Fait : les robots ne modifient jamais `releves.csv`. Un changement signalé est vérifié puis saisi et validé (exigence F-34).
 - Fait : collecte programmée chaque lundi à 8 h sur cet ordinateur (tâche Windows « Observatoire tarifaire - collecte hebdomadaire », installée le 16/12/2026, premier lancement le 21/12/2026).
 - Fait : Orange Mali. Son serveur répond par intermittence (le robot fait 3 essais) et ses prix sont lus à la source du catalogue (getvariantprices.jsp) : les 11 forfaits data correspondent à releves.csv.

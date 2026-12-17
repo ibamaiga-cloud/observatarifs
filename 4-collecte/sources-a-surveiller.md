@@ -34,11 +34,13 @@ Deux indicateurs ajoutés : l'abonnement internet fixe le moins cher de chaque o
 | `mmci` | Moov Côte d'Ivoire, tarifs Moov Money | relevé : envoi 0 F, retrait 1 % (100 F) |
 | `momoci` | MTN Côte d'Ivoire, tarifs MoMo | non relevé : la grille ne s'affiche qu'après un clic |
 | `omsn` | Orange Sénégal, Orange Money (calculateur) | relevé sur Microfin Times du 29/11/2026, page d'Orange à confirmer |
-| `omml` | Orange Mali, tarifs Orange Money | non relevé : envoi gratuit annoncé sur Facebook, grille de retrait non lisible |
+| `omml` | Orange Mali, tarifs Orange Money | relevé sur Mali Actu du 11/11/2026 : envoi 0 F, retrait 1 % (100 F), promotion depuis le 02/11/2026 |
 | `asfm` | ARCEP Bénin, observatoire des services financiers mobiles (PDF) | à exploiter |
 | `fci` | Orange Côte d'Ivoire, offres Fibre | relevé : Starter 50 Mb/s à 15 000 F/mois (source unique) |
 | `fmci` | Moov Côte d'Ivoire, offres Fibre | bloqué : la page affiche « à partir de 15 000 F » et une carte à 10 000 F |
-| `fml` | Orange Mali, So'Box Fibre | non relevé : prix absent du texte de la page (15 000 F dans ses métadonnées seulement) |
+| `fml` | Orange Mali, So'Box Fibre | prix absent du texte de la page (15 000 F dans ses métadonnées) |
+| `ffml` | Orange Mali, FAQ Fibre optique | relevé : Fibre Access 30 Mb/s à 15 000 F/mois (le robot ne lit que le texte et les PDF de la page, pas les prix) |
+| `mmml` | Moov Mali, ancienne page des tarifs Moov Money (malitel.ml) | non relevé : la gratuité des retraits a pris fin le 30/09/2026, tarif actuel non publié |
 | `omb` | Orange Burkina, grille Orange Money | bloqué : la grille (retrait 250 F pour 2 001-10 000) contredit la page « retrait 1 % » |
 | `fbf` | Orange Burkina, offres Fibre | non relevé : prix affichés par script, absents du texte |
 | `mmbj` | Moov Bénin, tarifs Moov Money | non relevé : retrait 225 F (5 001-10 000) vu en extrait, frais d'envoi non trouvés |
@@ -52,7 +54,7 @@ Deux indicateurs ajoutés : l'abonnement internet fixe le moins cher de chaque o
 | `fsn` | Orange Sénégal, Internet et Fixe | relevé : Fibre Kheweul 50 Mb/s à 14 900 F/mois (marquée « En promo ») |
 | `ttgw` | Telecel Guinée-Bissau, TeleTaku | non relevé : grille non lisible |
 
-Depuis le 2 novembre 2026, la BCEAO rend gratuits les transferts entre opérateurs jusqu'à 8 000 FCFA par jour (au plus 0,8 % au-delà). Aucune page en ligne trouvée pour l'internet fixe au Niger et en Guinée-Bissau, ni pour la fibre Moov Mali (Facebook seulement).
+Depuis le 2 novembre 2026, la BCEAO rend gratuits les transferts entre opérateurs jusqu'à 8 000 FCFA par jour (au plus 0,8 % au-delà). Aucune page en ligne trouvée pour l'internet fixe au Niger et en Guinée-Bissau, ni pour la fibre Moov Mali : son prix (Fibre Fi Beti 30 Mb/s à 15 000 F/mois) vient des publications Facebook de Moov, qu'aucun robot ne peut lire. Au Mali restent introuvables le SMS à l'unité de Moov (seulement des forfaits) et le tarif actuel de Moov Money. Telecel Mali ne propose ni mobile money ni internet fixe (indication de l'utilisateur, 17/12/2026).
 
 ## Points d'attention pour l'automatisation
 
