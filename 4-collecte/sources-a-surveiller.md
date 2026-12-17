@@ -6,12 +6,12 @@ Point de départ de la collecte automatique : pour chaque pays, la page du régu
 | --- | --- | --- | --- | --- |
 | Mali | AMRTP | à trouver | orangemali.com (forfaits jour, semaine, mois ; tickets prépayés), telecelmali.com (offres mobiles, solutions prépayées), page Facebook de Moov Africa Malitel | relevé ; SMS Moov manquant ; vérifier sur le site de l'AMRTP |
 | Sénégal | ARTP | artp.sn, observatoire trimestriel des tarifs (PDF) et notes IPSM | à ajouter pour la data | voix et SMS relevés ; data manquante |
-| Côte d'Ivoire | ARTCI | à trouver | orange.ci/fr/les-pass-internet.html, mtn.ci/deal/packs-internet/, moov-africa.ci/espace-particulier/forfaits-internet-classics/ | data relevée ; voix et SMS manquants |
+| Côte d'Ivoire | ARTCI | à trouver | orange.ci/fr/les-pass-internet.html, mtn.ci/deal/packs-internet/, moov-africa.ci/espace-particulier/forfaits-internet-classics/ | data relevée ; voix et SMS non trouvés au 17/12/2026 : ni les sites des opérateurs ni l'ARTCI (rapports trimestriels, décisions) ne publient le prix de base à la minute |
 | Togo | ARCEP Togo | arcep.tg/observatoire-2/tarifs-2/ (grille de sept. 2023) | moov-africa.tg/particulier/forfaits-internet-4g/, site de Yas Togo | relevé sur une grille de 2023, à confirmer |
-| Niger | ARCEP Niger | arcep.ne/tarifs/ | — | Airtel complet ; voix et SMS Moov manquants ; Niger Télécoms et Zamani non relevés |
-| Bénin | ARCEP Bénin | arcep.bj (observatoire trimestriel de la téléphonie mobile, PDF) | celtiis.bj (Pay as you Go) | Celtiis relevé ; MTN et Moov manquants |
+| Niger | ARCEP Niger | arcep.ne/tarifs/, une page par opérateur (tarif-moov, tarif-nt, tarif-zamani) et observatoire trimestriel (PDF, tableaux 11 à 14) | — | Airtel complet ; voix et SMS de Moov et Niger Télécoms relevés le 17/12/2026 (deux sources ARCEP concordantes) ; Zamani bloqué : sa page ARCEP indique 2 F/s (120 F/min) et SMS 6,5 F, l'observatoire T2 2025 indique 60 F/min et SMS 5 F. Écart aussi sur le SMS Airtel : l'observatoire donne 5 F hors réseau et 10 F sur réseau, l'inverse de releves.csv |
+| Bénin | ARCEP Bénin | arcep.bj (observatoire trimestriel de la téléphonie mobile, PDF) ; le tableau de bord du T2 2026 ne donne que les forfaits mixtes, pas le prix à la minute | celtiis.bj (Pay as you Go) | Celtiis relevé ; MTN et Moov non trouvés au 17/12/2026 (aucune grille de base en ligne) |
 | Burkina Faso | ARCEP Burkina | arcep.bf, à explorer | orange.bf (pages forfaits, une redirige en boucle), sites de Moov Africa et Telecel Faso | à relever |
-| Guinée-Bissau | ARN | à trouver | orange-bissau.com, site de Telecel | à relever |
+| Guinée-Bissau | ARN | à trouver | orange-bissau.com, site de Telecel | Orange relevé ; prix à la minute de Telecel non trouvé au 17/12/2026 (le site ne montre que des forfaits) |
 
 ## Collecte automatique
 

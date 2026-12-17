@@ -153,3 +153,7 @@ GW;gw_telecel;data;Internet 70 Mo;100;70;Mo;1;2026-12-16;;tgw;140 Mo si achat vi
 GW;gw_telecel;data;Internet 220 Mo;200;220;Mo;1;2026-12-16;;tgw;650 Mo si achat via TeleTaku (mobile money)
 GW;gw_orange;voix;Appel national, tous réseaux (offre Orange Livre, 6 h-22 h);67,62;1;min;0;2026-12-16;En vigueur au relevé du 16/12/2026 (date de début inconnue);ogw;"Facturé à la seconde : 1,12 F/s ; la page cite encore MTN, à confirmer auprès de l'ARN-TIC"
 GW;gw_orange;sms;SMS national, tous réseaux;20;1;SMS;0;2026-12-16;En vigueur au relevé du 16/12/2026 (date de début inconnue);ogw;Source unique ; à confirmer auprès de l'ARN-TIC
+NE;ne_moov;voix;Appel national vers les autres réseaux;120;1;min;0;2026-12-17;En vigueur au relevé du 17/12/2026 (date de début inconnue), observatoire ARCEP T2 2025 concordant;anm;"Facturé à la seconde : 2 F/s ; même tarif vers Moov"
+NE;ne_moov;sms;SMS national vers les autres réseaux;10;1;SMS;0;2026-12-17;En vigueur au relevé du 17/12/2026 (date de début inconnue), observatoire ARCEP T2 2025 concordant;anm;SMS vers Moov : 5 F
+NE;ne_niger_telecoms;voix;Appel national vers les autres réseaux;60;1;min;0;2026-12-17;En vigueur au relevé du 17/12/2026 (date de début inconnue), observatoire ARCEP T2 2025 concordant;ant;"Facturé à la seconde : 1 F/s ; vers Niger Télécoms : 0,5 F/s (30 F/min) de 7 h à 22 h"
+NE;ne_niger_telecoms;sms;SMS national, tous réseaux;5;1;SMS;0;2026-12-17;En vigueur au relevé du 17/12/2026 (date de début inconnue), observatoire ARCEP T2 2025 concordant;ant;
