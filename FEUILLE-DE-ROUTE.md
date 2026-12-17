@@ -23,7 +23,8 @@ Proposition au 16/12/2026, à ajuster. Les priorités vont de 1 (d'abord) à 3.
 - Fait : les robots ne modifient jamais `releves.csv`. Un changement signalé est vérifié puis saisi et validé (exigence F-34).
 - Fait : collecte programmée chaque lundi à 8 h sur cet ordinateur (tâche Windows « Observatoire tarifaire - collecte hebdomadaire », installée le 16/12/2026, premier lancement le 21/12/2026).
 - Fait : Orange Mali. Son serveur répond par intermittence (le robot fait 3 essais) et ses prix sont lus à la source du catalogue (getvariantprices.jsp) : les 11 forfaits data correspondent à releves.csv.
-- Reste : MTN Côte d'Ivoire, Orange Côte d'Ivoire et les pages de l'ARTP et de l'ARCEP Togo n'affichent pas leurs prix en texte (surveillance du texte seulement) ; lecture du contenu des PDF (ARTP, ARCEP Bénin) ; pages Facebook de Moov Mali (images, relevé manuel).
+- Fait (17/12/2026) : lecture du contenu des PDF (observatoire de l'ARTP, tableau de bord de l'ARCEP Bénin, robot `abjt`). Chaque ligne chiffrée qui change est signalée.
+- Reste : MTN Côte d'Ivoire, Orange Côte d'Ivoire et la page de l'ARCEP Togo n'affichent pas leurs prix en texte (surveillance du texte seulement) ; pages Facebook de Moov Mali (images, relevé manuel) ; prix à la minute introuvables en ligne pour la Côte d'Ivoire, MTN et Moov Bénin et Telecel Guinée-Bissau.
 
 ## Étape 4 : analyses et diffusion (priorité 3)
 

@@ -22,8 +22,10 @@ Point de départ de la collecte automatique : pour chaque pays, la page du régu
 
 Chaque robot garde les montants en FCFA de la page quand il en trouve au moins 3, sinon le texte de la page, plus la liste des PDF publiés. Au passage suivant, il signale ce qui est apparu ou a disparu. Premier passage le 16/12/2026 : 14 pages lues. Le serveur d'Orange Mali ne répond pas toujours : le robot fait 3 essais espacés avant de déclarer une page « non lue ». Ses prix ne sont pas écrits dans la page : le robot les demande au catalogue d'Orange (getvariantprices.jsp), comme le fait le navigateur.
 
+Depuis le 17/12/2026, le robot lit aussi le contenu des PDF : ceux publiés sur la page (les 5 premiers) ou le PDF vers lequel il pointe directement (robot `abjt`, tableau de bord de l'ARCEP Bénin). Il garde chaque ligne du PDF qui contient un chiffre et signale celles qui changent, par exemple un tarif à la seconde de l'observatoire de l'ARTP. La lecture utilise `pdftotext`, livré avec Git pour Windows. Le robot `abjt` pointe sur le PDF du T2 2026 : il faudra mettre son adresse à jour quand l'ARCEP Bénin publiera le suivant, car sa page des tarifs mobiles ne le liste pas.
+
 ## Points d'attention pour l'automatisation
 
-- Plusieurs sources sont des PDF (ARTP, ARCEP Bénin) ou des images (Moov Mali sur Facebook) : il faut une lecture de PDF, et les images restent en relevé manuel.
+- Plusieurs sources sont des PDF (ARTP, ARCEP Bénin) : leur contenu est lu depuis le 17/12/2026. Les images (Moov Mali sur Facebook) restent en relevé manuel.
 - Certaines pages se chargent mal ou redirigent en boucle (orange.bf) : le robot doit signaler l'erreur, pas inventer.
 - Chaque prix collecté par un robot passe par la file de validation avant d'entrer dans la base de référence.
