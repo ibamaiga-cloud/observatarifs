@@ -26,7 +26,7 @@ Depuis le 17/12/2026, le robot lit aussi le contenu des PDF : ceux publiés sur 
 
 ## Internet fixe et mobile money (depuis le 17/12/2026)
 
-Deux indicateurs ajoutés : l'abonnement internet fixe le moins cher de chaque opérateur (FCFA/mois), et le coût pour faire parvenir 10 000 FCFA en espèces par mobile money (frais d'envoi plus frais de retrait). Neuf robots surveillent leurs pages :
+Deux indicateurs ajoutés : l'abonnement internet fixe le moins cher de chaque opérateur (FCFA/mois), et le coût pour faire parvenir 10 000 FCFA en espèces par mobile money (frais d'envoi plus frais de retrait). Vingt et un robots surveillent leurs pages, dans les 8 pays :
 
 | Robot | Page | État au 17/12/2026 |
 | --- | --- | --- |
@@ -39,8 +39,20 @@ Deux indicateurs ajoutés : l'abonnement internet fixe le moins cher de chaque o
 | `fci` | Orange Côte d'Ivoire, offres Fibre | relevé : Starter 50 Mb/s à 15 000 F/mois (source unique) |
 | `fmci` | Moov Côte d'Ivoire, offres Fibre | bloqué : la page affiche « à partir de 15 000 F » et une carte à 10 000 F |
 | `fml` | Orange Mali, So'Box Fibre | non relevé : prix absent du texte de la page (15 000 F dans ses métadonnées seulement) |
+| `omb` | Orange Burkina, grille Orange Money | bloqué : la grille (retrait 250 F pour 2 001-10 000) contredit la page « retrait 1 % » |
+| `fbf` | Orange Burkina, offres Fibre | non relevé : prix affichés par script, absents du texte |
+| `mmbj` | Moov Bénin, tarifs Moov Money | non relevé : retrait 225 F (5 001-10 000) vu en extrait, frais d'envoi non trouvés |
+| `momobj` | MTN Bénin, MoMo | non relevé : la page des frais renvoie 404 |
+| `ccbj` | Celtiis Bénin, tarifs Celtiis Cash | à exploiter (76 montants lus) |
+| `fbj` | Celtiis Bénin, Celtiis Home | relevé : 50M à 14 900 F/mois |
+| `mxtg` | Yas Togo, grille Mixx by Yas (PDF) | relevé : envoi 0 F, retrait 300 F |
+| `fltg` | Moov Togo, retrait Flooz | non relevé : retrait 280 F, frais d'envoi non trouvés |
+| `ftg` | Yas Togo, offres Fibre | relevé : Silver 50 Mb/s à 15 000 F/mois (source unique) |
+| `amne` | Airtel Niger, tarifs Airtel Money | bloqué : retrait 2,5 % sur une page, 3 % sur une autre ; serveur en erreur 503 au test |
+| `fsn` | Orange Sénégal, Internet et Fixe | relevé : Fibre Kheweul 50 Mb/s à 14 900 F/mois (marquée « En promo ») |
+| `ttgw` | Telecel Guinée-Bissau, TeleTaku | non relevé : grille non lisible |
 
-Depuis le 2 novembre 2026, la BCEAO rend gratuits les transferts entre opérateurs jusqu'à 8 000 FCFA par jour (au plus 0,8 % au-delà). Les autres pays restent à chercher.
+Depuis le 2 novembre 2026, la BCEAO rend gratuits les transferts entre opérateurs jusqu'à 8 000 FCFA par jour (au plus 0,8 % au-delà). Aucune page en ligne trouvée pour l'internet fixe au Niger et en Guinée-Bissau, ni pour la fibre Moov Mali (Facebook seulement).
 
 ## Points d'attention pour l'automatisation
 
