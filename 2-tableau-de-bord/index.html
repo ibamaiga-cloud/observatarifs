@@ -383,6 +383,8 @@ function indC(pc,sv,d){
  const us=S.offers.filter(o=>OPS[o.op].p===pc&&o.sv==='data').map(o=>{const v=o.vers.filter(x=>x.from<=d);if(!v.length)return null;const c=v[v.length-1];return unit('data',c.p,c.v)}).filter(x=>x!=null);
  return us.length?med(us):null;
 }
+// moyenne UEMOA : moyenne simple des valeurs pays (chaque pays relevé pèse autant)
+const moyU=sv=>{const xs=covered().map(pc=>indC(pc,sv,today)).filter(x=>x!=null);return xs.length?xs.reduce((a,b)=>a+b)/xs.length:null};
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const datesOf=f=>[...new Set(S.offers.filter(f).flatMap(o=>o.vers.map(v=>v.from)))].sort();
 const CH={};let chN=0;
@@ -500,8 +502,9 @@ function viewAll(){
  ${Object.entries(PAYS).map(([pc,n])=>{const ok=cv.includes(pc);if(!ok)return `<tr><td>${flag(pc)} <button class="lnk" data-act="pays" data-id="${pc}">${esc(n)}</button></td><td colspan="5" class="mut">Tarifs à relever</td></tr>`;
   const c=changesSince('2000-01-01',pc)[0];
   return `<tr><td>${flag(pc)} <button class="lnk" data-act="pays" data-id="${pc}">${esc(n)}</button></td><td class="n">${opsOf(pc).length}</td><td class="n">${span(vals(pc,'voix'))??'—'}</td><td class="n">${span(vals(pc,'sms'))??'—'}</td><td class="n">${span(vals(pc,'data'))??'—'}</td><td>${c?`${dfr(c.v.from)}, ${esc(OPS[c.o.op].s)} ${sgn(c.pc)}`:'—'}</td></tr>`}).join('')}
+ <tr><th scope="row">Moyenne UEMOA</th><td></td>${['voix','sms','data'].map(k=>`<td class="n"><strong>${moyU(k)==null?'—':fmt(moyU(k),0)}</strong></td>`).join('')}<td></td></tr>
  </tbody></table></div>
- <p class="small mut">Fourchette entre les opérateurs du pays. Appel et SMS : tarif hors forfait le plus bas de l'opérateur. Go médian : médiane des prix au Go de ses forfaits data.</p>`,true)
+ <p class="small mut">Moyenne UEMOA : moyenne simple des pays relevés, chacun pesant autant. Fourchette entre les opérateurs du pays. Appel et SMS : tarif hors forfait le plus bas de l'opérateur. Go médian : médiane des prix au Go de ses forfaits data.</p>`,true)
  +alerts()
  +blk(`Changements de prix enregistrés (${changesSince('2026-01-01').length} en 2026)`,chgTable(''));
 }
@@ -509,8 +512,9 @@ function viewPays(pc){
  const ops=opsOf(pc);
  if(!covered().includes(pc))return `<p class="mut">Les sources à surveiller pour ce pays sont listées dans <code>4-collecte/sources-a-surveiller.md</code>.</p>`;
  return blk('Les trois indicateurs, opérateur par opérateur',`<div class="scroll"><table class="stack"><thead><tr><th>Opérateur</th><th class="n">Appel national (FCFA/min)</th><th class="n">SMS national (FCFA)</th><th class="n">Go médian (FCFA/Go)</th><th class="n">Offres suivies</th><th>Dernier changement</th></tr></thead><tbody>
- ${ops.map(op=>{const c=changesSince('2000-01-01').find(x=>x.o.op===op);const g=k=>{const v=ind(op,k,today);return v==null?'<span class="mut">non trouvé</span>':fmt(v,0)};
+ ${ops.map(op=>{const c=changesSince('2000-01-01').find(x=>x.o.op===op);const g=k=>{const v=ind(op,k,today);const m=moyU(k);return v==null?'<span class="mut">non trouvé</span>':fmt(v,0)+(m?`<br><span class="small">${sgn(pct(m,v))} vs UEMOA</span>`:'')};
   return `<tr><td>${opCell(op)}</td><td class="n">${g('voix')}</td><td class="n">${g('sms')}</td><td class="n">${g('data')}</td><td class="n">${S.offers.filter(o=>o.op===op).length}</td><td>${c?`${dfr(c.v.from)} ${sgn(c.pc)}`:'—'}</td></tr>`}).join('')}
+ <tr><th scope="row">Moyenne UEMOA</th>${['voix','sms','data'].map(k=>`<td class="n">${moyU(k)==null?'—':fmt(moyU(k),0)}</td>`).join('')}<td></td><td></td></tr>
  </tbody></table></div>`,true)
  +alerts()
  +blk(`Changements de prix enregistrés (${changesSince('2026-01-01',pc).length} en 2026)`,chgTable(pc));
