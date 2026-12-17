@@ -40,7 +40,7 @@ Deux indicateurs ajoutés : l'abonnement internet fixe le moins cher de chaque o
 | `fmci` | Moov Côte d'Ivoire, offres Fibre | bloqué : la page affiche « à partir de 15 000 F » et une carte à 10 000 F |
 | `fml` | Orange Mali, So'Box Fibre | prix absent du texte de la page (15 000 F dans ses métadonnées) |
 | `ffml` | Orange Mali, FAQ Fibre optique | relevé : Fibre Access 30 Mb/s à 15 000 F/mois (le robot ne lit que le texte et les PDF de la page, pas les prix) |
-| `mmml` | Moov Mali, ancienne page des tarifs Moov Money (malitel.ml) | non relevé : la gratuité des retraits a pris fin le 30/09/2026, tarif actuel non publié |
+| (aucun) | Moov Mali, Moov Money | non relevé : l'ancien site malitel.ml ne répond plus, la gratuité des retraits a pris fin le 30/09/2026 et le tarif actuel n'est publié nulle part |
 | `omb` | Orange Burkina, grille Orange Money | bloqué : la grille (retrait 250 F pour 2 001-10 000) contredit la page « retrait 1 % » |
 | `fbf` | Orange Burkina, offres Fibre | non relevé : prix affichés par script, absents du texte |
 | `mmbj` | Moov Bénin, tarifs Moov Money | non relevé : retrait 225 F (5 001-10 000) vu en extrait, frais d'envoi non trouvés |
