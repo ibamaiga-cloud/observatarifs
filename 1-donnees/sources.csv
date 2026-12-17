@@ -22,3 +22,7 @@ ogw;operateur;"Site Orange Bissau, pages Internet Móvel et Orange Livre (relev�
 tgw;operateur;"Site Telecel Guiné-Bissau, page Pacotes (relevé du 16/12/2026) ; reprise de MTN Bissau finalisée en août 2024 (communiqué MTN)";https://telecel.gw/pacotes
 anm;regulateur;"ARCEP Niger, page Tarif-Moov (mise à jour le 04/11/2024, consultée le 17/12/2026) ; mêmes tarifs dans l'observatoire ARCEP du T2 2025 (tableau 12)";https://arcep.ne/tarif-moov/
 ant;regulateur;"ARCEP Niger, page Tarif-NT (mise à jour le 04/11/2024, consultée le 17/12/2026) ; mêmes tarifs dans l'observatoire ARCEP du T2 2025 (tableau 14)";https://arcep.ne/tarif-nt/
+omci;operateur;"Site Orange Côte d'Ivoire, tarifs Orange Money (consulté le 17/12/2026) ; mêmes frais dans Microfin Times du 30/11/2026";https://www.orange.ci/fr/tarifs-orange-money.html
+mmci;operateur;"Site Moov Africa Côte d'Ivoire, tarifs Moov Money (consulté le 17/12/2026) ; mêmes frais dans Microfin Times du 30/11/2026";https://www.moov-africa.ci/moov-money/tarifs-moov-money/
+omsn;presse;"Microfin Times du 29/11/2026, barème du calculateur Orange Money Sénégal ; page d'Orange non lisible le 17/12/2026";https://microfintimes.com/senegal/decryptage/senegal-0-fcfa-pour-un-transfert-orange-money-1-plafonne-a-5-000-fcfa-pour-un-retrait
+fci;operateur;Site Orange Côte d'Ivoire, offres Fibre (relevé du 17/12/2026);https://www.orange.ci/fr/internet-fibre-et-canal-plus.html

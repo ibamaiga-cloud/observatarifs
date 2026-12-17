@@ -186,11 +186,11 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;margin-t
 <script>
 {
 const OPS={},SRC={};
-const SV={data:{n:'Data mobile',u:'FCFA/Go',v:'Mo'},voix:{n:'Voix',u:'FCFA/min',v:'min'},sms:{n:'SMS',u:'FCFA/SMS',v:'SMS'}};
+const SV={data:{n:'Data mobile',u:'FCFA/Go',v:'Mo'},voix:{n:'Voix',u:'FCFA/min',v:'min'},sms:{n:'SMS',u:'FCFA/SMS',v:'SMS'},fixe:{n:'Internet fixe',u:'FCFA/mois',v:'Mbit/s'},mm:{n:'Mobile money',u:'FCFA',v:'FCFA'}};
 const ROLES={valideur:'Valideur',analyste:'Analyste',lecteur:'Lecteur'};
 const KEY='veille-tarifs-uemoa-v7';
 const PAYS={ML:'Mali',BJ:'Bénin',BF:'Burkina Faso',CI:'Côte d\'Ivoire',GW:'Guinée-Bissau',NE:'Niger',SN:'Sénégal',TG:'Togo'};
-const IND={voix:{n:'Appel national',u:'FCFA/min',h:'le moins cher des opérateurs'},sms:{n:'SMS national',u:'FCFA',h:'le moins cher des opérateurs'},data:{n:'Go de data',u:'FCFA/Go',h:'médiane des forfaits'}};
+const IND={voix:{n:'Appel national',u:'FCFA/min',h:'le moins cher des opérateurs'},sms:{n:'SMS national',u:'FCFA',h:'le moins cher des opérateurs'},data:{n:'Go de data',u:'FCFA/Go',h:'médiane des forfaits'},fixe:{n:'Internet fixe',u:'FCFA/mois',h:'abonnement le moins cher'},mm:{n:'Mobile money',u:'FCFA',h:'envoi + retrait de 10 000 FCFA'}};
 const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const srcLink=s=>s&&s.u?`<a href="${esc(s.u)}">${esc(s.t)}</a>`:esc(s&&s.t||'');
 const pad=n=>String(n).padStart(2,'0');
@@ -199,7 +199,8 @@ const today=day(0);
 const now=()=>{const d=new Date();return day(0)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=0)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d});
-const unit=(sv,p,v)=>sv==='data'?p*1024/v:p/v;
+// fixe : prix par mois (volume = débit) ; mobile money : frais d'envoi + retrait pour 10 000 FCFA (volume = montant envoyé)
+const unit=(sv,p,v)=>sv==='data'?p*1024/v:sv==='fixe'||sv==='mm'?p:p/v;
 const vol=(sv,v)=>sv==='data'?(v>=1024?fmt(v/1024,1)+' Go':fmt(v)+' Mo'):fmt(v)+' '+SV[sv].v;
 const dfr=s=>{const t=String(s),[y,m,d]=t.slice(0,10).split('-');return d+'/'+m+'/'+y+t.slice(10)};
 const valid=n=>n?(n==1?'1 jour':n+' jours'):'—';
@@ -263,7 +264,7 @@ function build(texts){
  rel.forEach((r,i)=>{
   const l='ligne '+(i+2)+' de releves.csv : ',p=num(r.prix_fcfa),v=num(r.volume),days=num(r.validite_jours||0);
   if(!OPS[r.operateur])return errs.push(l+'opérateur « '+r.operateur+' » absent de operateurs.csv');
-  if(!SV[r.service])return errs.push(l+'service « '+r.service+' » inconnu (data, voix ou sms)');
+  if(!SV[r.service])return errs.push(l+'service « '+r.service+' » inconnu (data, voix, sms, fixe ou mm)');
   if(!(p>0)||!(v>0))return errs.push(l+'prix ou volume invalide');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(r.date_effet))return errs.push(l+'date d\'effet invalide');
   if(r.source&&!SRC[r.source])errs.push(l+'source « '+r.source+' » absente de sources.csv');
@@ -445,8 +446,8 @@ function alerts(){
 const paysBar=()=>{const cv=covered();return `<nav class="pays" aria-label="Pays">${[['','Ensemble UEMOA'],...Object.entries(PAYS)].map(([k,n])=>`<button data-act="pays" data-id="${k}" aria-pressed="${H.pays===k}">${k?flag(k):''}${esc(n)}${k&&!cv.includes(k)?' <span class="todo">à relever</span>':''}</button>`).join('')}</nav>`};
 const lastLog=()=>S.log.length?dfr(S.log[0].at):'—';
 const SVB=()=>`<div class="seg" role="group" aria-label="Indicateur affiché">${Object.entries(IND).map(([k,s])=>`<button data-act="sv" data-id="${k}" aria-pressed="${H.sv===k}">${s.n}</button>`).join('')}</div>`;
-const HEAD={voix:'L\'appel national coûte',sms:'Le SMS national coûte',data:'Le Go de data coûte, en médiane,'};
-const NOTE={voix:'Tarif hors forfait le plus bas de chaque opérateur, relevé sur les sources officielles.',sms:'Tarif hors forfait le plus bas de chaque opérateur, relevé sur les sources officielles.',data:'Médiane des prix au Go des forfaits de chaque opérateur (1 Go = 1 024 Mo), bonus non comptés.'};
+const HEAD={voix:'L\'appel national coûte',sms:'Le SMS national coûte',data:'Le Go de data coûte, en médiane,',fixe:'L\'internet fixe le moins cher coûte',mm:'Faire parvenir 10 000 FCFA en espèces par mobile money coûte'};
+const NOTE={voix:'Tarif hors forfait le plus bas de chaque opérateur, relevé sur les sources officielles.',sms:'Tarif hors forfait le plus bas de chaque opérateur, relevé sur les sources officielles.',data:'Médiane des prix au Go des forfaits de chaque opérateur (1 Go = 1 024 Mo), bonus non comptés.',fixe:'Abonnement internet fixe (fibre, ADSL ou box) le moins cher de chaque opérateur, prix mensuel TTC hors frais d\'installation. Le débit figure dans le catalogue.',mm:'Coût total d\'un transfert de 10 000 FCFA vers un client du même service, dans le pays : frais d\'envoi plus frais de retrait en espèces par le destinataire, taxes comprises.'};
 const rng=xs=>{const a=Math.min(...xs),b=Math.max(...xs);return a===b?fmt(a,0):`de ${fmt(a,0)} à ${fmt(b,0)}`};
 // échelle des prix : une ligne par pays (points = opérateurs) ou par opérateur (barre)
 function ladder(rows){
@@ -500,23 +501,23 @@ V.tableau=()=>H.pays?viewPays(H.pays):viewAll();
 const blk=(t,body,open)=>`<details class="blk"${open?' open':''}><summary>${t}</summary>${body}</details>`;
 function viewAll(){
  const cv=covered();
- return blk('Les trois indicateurs, pays par pays',`<div class="scroll"><table class="stack"><thead><tr><th>Pays</th><th class="n">Opérateurs</th><th class="n">Appel national (FCFA/min)</th><th class="n">SMS national (FCFA)</th><th class="n">Go médian (FCFA/Go)</th><th>Dernier changement</th></tr></thead><tbody>
- ${Object.entries(PAYS).map(([pc,n])=>{const ok=cv.includes(pc);if(!ok)return `<tr><td>${flag(pc)} <button class="lnk" data-act="pays" data-id="${pc}">${esc(n)}</button></td><td colspan="5" class="mut">Tarifs à relever</td></tr>`;
+ return blk('Les indicateurs, pays par pays',`<div class="scroll"><table class="stack"><thead><tr><th>Pays</th><th class="n">Opérateurs</th><th class="n">Appel national (FCFA/min)</th><th class="n">SMS national (FCFA)</th><th class="n">Go médian (FCFA/Go)</th><th class="n">Internet fixe (FCFA/mois)</th><th class="n">Mobile money, 10 000 F envoyés et retirés (FCFA)</th><th>Dernier changement</th></tr></thead><tbody>
+ ${Object.entries(PAYS).map(([pc,n])=>{const ok=cv.includes(pc);if(!ok)return `<tr><td>${flag(pc)} <button class="lnk" data-act="pays" data-id="${pc}">${esc(n)}</button></td><td colspan="7" class="mut">Tarifs à relever</td></tr>`;
   const c=changesSince('2000-01-01',pc)[0];
-  return `<tr><td>${flag(pc)} <button class="lnk" data-act="pays" data-id="${pc}">${esc(n)}</button></td><td class="n">${opsOf(pc).length}</td><td class="n">${span(vals(pc,'voix'))??'—'}</td><td class="n">${span(vals(pc,'sms'))??'—'}</td><td class="n">${span(vals(pc,'data'))??'—'}</td><td>${c?`${dfr(c.v.from)}, ${esc(OPS[c.o.op].s)} ${sgn(c.pc)}`:'—'}</td></tr>`}).join('')}
- <tr><th scope="row">Moyenne UEMOA</th><td></td>${['voix','sms','data'].map(k=>`<td class="n"><strong>${moyU(k)==null?'—':fmt(moyU(k),0)}</strong></td>`).join('')}<td></td></tr>
+  return `<tr><td>${flag(pc)} <button class="lnk" data-act="pays" data-id="${pc}">${esc(n)}</button></td><td class="n">${opsOf(pc).length}</td><td class="n">${span(vals(pc,'voix'))??'—'}</td><td class="n">${span(vals(pc,'sms'))??'—'}</td><td class="n">${span(vals(pc,'data'))??'—'}</td><td class="n">${span(vals(pc,'fixe'))??'—'}</td><td class="n">${span(vals(pc,'mm'))??'—'}</td><td>${c?`${dfr(c.v.from)}, ${esc(OPS[c.o.op].s)} ${sgn(c.pc)}`:'—'}</td></tr>`}).join('')}
+ <tr><th scope="row">Moyenne UEMOA</th><td></td>${Object.keys(IND).map(k=>`<td class="n"><strong>${moyU(k)==null?'—':fmt(moyU(k),0)}</strong></td>`).join('')}<td></td></tr>
  </tbody></table></div>
- <p class="small mut">Moyenne UEMOA : moyenne simple des pays relevés, chacun pesant autant. Fourchette entre les opérateurs du pays. Appel et SMS : tarif hors forfait le plus bas de l'opérateur. Go médian : médiane des prix au Go de ses forfaits data.</p>`,true)
+ <p class="small mut">Moyenne UEMOA : moyenne simple des pays relevés, chacun pesant autant. Fourchette entre les opérateurs du pays. Appel et SMS : tarif hors forfait le plus bas de l'opérateur. Go médian : médiane des prix au Go de ses forfaits data. Internet fixe : abonnement mensuel le moins cher. Mobile money : frais d'envoi plus frais de retrait pour 10 000 FCFA dans le pays.</p>`,true)
  +alerts()
  +blk(`Changements de prix enregistrés (${changesSince('2026-01-01').length} en 2026)`,chgTable(''));
 }
 function viewPays(pc){
  const ops=opsOf(pc);
  if(!covered().includes(pc))return `<p class="mut">Les sources à surveiller pour ce pays sont listées dans <code>4-collecte/sources-a-surveiller.md</code>.</p>`;
- return blk('Les trois indicateurs, opérateur par opérateur',`<div class="scroll"><table class="stack"><thead><tr><th>Opérateur</th><th class="n">Appel national (FCFA/min)</th><th class="n">SMS national (FCFA)</th><th class="n">Go médian (FCFA/Go)</th><th class="n">Offres suivies</th><th>Dernier changement</th></tr></thead><tbody>
+ return blk('Les indicateurs, opérateur par opérateur',`<div class="scroll"><table class="stack"><thead><tr><th>Opérateur</th><th class="n">Appel national (FCFA/min)</th><th class="n">SMS national (FCFA)</th><th class="n">Go médian (FCFA/Go)</th><th class="n">Internet fixe (FCFA/mois)</th><th class="n">Mobile money, 10 000 F envoyés et retirés (FCFA)</th><th class="n">Offres suivies</th><th>Dernier changement</th></tr></thead><tbody>
  ${ops.map(op=>{const c=changesSince('2000-01-01').find(x=>x.o.op===op);const g=k=>{const v=ind(op,k,today);const m=moyU(k);return v==null?'<span class="mut">non trouvé</span>':fmt(v,0)+(m?`<br><span class="small">${sgn(pct(m,v))} vs UEMOA</span>`:'')};
-  return `<tr><td>${opCell(op)}</td><td class="n">${g('voix')}</td><td class="n">${g('sms')}</td><td class="n">${g('data')}</td><td class="n">${S.offers.filter(o=>o.op===op).length}</td><td>${c?`${dfr(c.v.from)} ${sgn(c.pc)}`:'—'}</td></tr>`}).join('')}
- <tr><th scope="row">Moyenne UEMOA</th>${['voix','sms','data'].map(k=>`<td class="n">${moyU(k)==null?'—':fmt(moyU(k),0)}</td>`).join('')}<td></td><td></td></tr>
+  return `<tr><td>${opCell(op)}</td><td class="n">${g('voix')}</td><td class="n">${g('sms')}</td><td class="n">${g('data')}</td><td class="n">${g('fixe')}</td><td class="n">${g('mm')}</td><td class="n">${S.offers.filter(o=>o.op===op).length}</td><td>${c?`${dfr(c.v.from)} ${sgn(c.pc)}`:'—'}</td></tr>`}).join('')}
+ <tr><th scope="row">Moyenne UEMOA</th>${Object.keys(IND).map(k=>`<td class="n">${moyU(k)==null?'—':fmt(moyU(k),0)}</td>`).join('')}<td></td><td></td></tr>
  </tbody></table></div>`,true)
  +alerts()
  +blk(`Changements de prix enregistrés (${changesSince('2026-01-01',pc).length} en 2026)`,chgTable(pc));
@@ -670,7 +671,7 @@ function doImport(){
   const sep=l.includes(';')?';':',',c=l.split(sep).map(x=>x.trim());
   const e=[],ol=(c[0]||'').toLowerCase(),op=Object.keys(OPS).find(k=>ol.includes(k)),sv=(c[1]||'').toLowerCase(),name=c[2]||'',p=Number((c[3]||'').replace(/\s/g,'')),v=Number((c[4]||'').replace(/\s/g,'')),days=Number(c[5]||0);
   let from=c[6]||'';const fr=from.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(fr)from=fr[3]+'-'+fr[2]+'-'+fr[1];
-  if(!op)e.push('opérateur inconnu');if(!SV[sv])e.push('service inconnu (data, voix ou sms)');if(!name)e.push('nom manquant');
+  if(!op)e.push('opérateur inconnu');if(!SV[sv])e.push('service inconnu (data, voix, sms, fixe ou mm)');if(!name)e.push('nom manquant');
   if(!(p>0))e.push('prix invalide');if(!(v>0))e.push('volume invalide');if(!(days>=0))e.push('validité invalide');if(!/^\d{4}-\d{2}-\d{2}$/.test(from))e.push('date invalide');
   if(e.length){rep.push([i+1,'Rejetée',e.join(', ')]);return}
   const o=S.offers.find(x=>x.op===op&&x.sv===sv&&x.name.toLowerCase()===name.toLowerCase());

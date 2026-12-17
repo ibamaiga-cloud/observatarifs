@@ -24,6 +24,24 @@ Chaque robot garde les montants en FCFA de la page quand il en trouve au moins 3
 
 Depuis le 17/12/2026, le robot lit aussi le contenu des PDF : ceux publiés sur la page (les 5 premiers) ou le PDF vers lequel il pointe directement (robot `abjt`, tableau de bord de l'ARCEP Bénin). Il garde chaque ligne du PDF qui contient un chiffre et signale celles qui changent, par exemple un tarif à la seconde de l'observatoire de l'ARTP. La lecture utilise `pdftotext`, livré avec Git pour Windows. Le robot `abjt` pointe sur le PDF du T2 2026 : il faudra mettre son adresse à jour quand l'ARCEP Bénin publiera le suivant, car sa page des tarifs mobiles ne le liste pas.
 
+## Internet fixe et mobile money (depuis le 17/12/2026)
+
+Deux indicateurs ajoutés : l'abonnement internet fixe le moins cher de chaque opérateur (FCFA/mois), et le coût pour faire parvenir 10 000 FCFA en espèces par mobile money (frais d'envoi plus frais de retrait). Neuf robots surveillent leurs pages :
+
+| Robot | Page | État au 17/12/2026 |
+| --- | --- | --- |
+| `omci` | Orange Côte d'Ivoire, tarifs Orange Money | relevé : envoi 0 F, retrait 1 % (100 F) |
+| `mmci` | Moov Côte d'Ivoire, tarifs Moov Money | relevé : envoi 0 F, retrait 1 % (100 F) |
+| `momoci` | MTN Côte d'Ivoire, tarifs MoMo | non relevé : la grille ne s'affiche qu'après un clic |
+| `omsn` | Orange Sénégal, Orange Money (calculateur) | relevé sur Microfin Times du 29/11/2026, page d'Orange à confirmer |
+| `omml` | Orange Mali, tarifs Orange Money | non relevé : envoi gratuit annoncé sur Facebook, grille de retrait non lisible |
+| `asfm` | ARCEP Bénin, observatoire des services financiers mobiles (PDF) | à exploiter |
+| `fci` | Orange Côte d'Ivoire, offres Fibre | relevé : Starter 50 Mb/s à 15 000 F/mois (source unique) |
+| `fmci` | Moov Côte d'Ivoire, offres Fibre | bloqué : la page affiche « à partir de 15 000 F » et une carte à 10 000 F |
+| `fml` | Orange Mali, So'Box Fibre | non relevé : prix absent du texte de la page (15 000 F dans ses métadonnées seulement) |
+
+Depuis le 2 novembre 2026, la BCEAO rend gratuits les transferts entre opérateurs jusqu'à 8 000 FCFA par jour (au plus 0,8 % au-delà). Les autres pays restent à chercher.
+
 ## Points d'attention pour l'automatisation
 
 - Plusieurs sources sont des PDF (ARTP, ARCEP Bénin) : leur contenu est lu depuis le 17/12/2026. Les images (Moov Mali sur Facebook) restent en relevé manuel.
