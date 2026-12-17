@@ -82,7 +82,9 @@ button.lr:hover{background:rgba(255,255,255,.05)}
 .pt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--g)}
 .fl{position:absolute;left:0;top:50%;height:14px;margin-top:-7px;border-radius:0 4px 4px 0;background:var(--lime);transform-origin:left}
 .lv{text-align:right;font:700 22px/1.1 var(--hd);font-variant-numeric:tabular-nums;white-space:nowrap}
-.lv small{display:block;font:400 13px/1.3 Inter,sans-serif;color:var(--lime);opacity:.8}
+.lv small{display:block;font:400 13px/1.3 Inter,sans-serif;color:var(--lime);opacity:.8;white-space:normal}
+.lv .u{font:600 13px Inter,sans-serif;margin-left:4px}
+.lv .warn{font-weight:600;color:#ffd166}
 .lr.off .ln{opacity:.55}.lr.off .lv{font:400 14px Inter,sans-serif;opacity:.6}
 .note{font-size:14px;color:var(--lime);opacity:.75;margin:10px 0 0}
 #hero.anim .rg,#hero.anim .fl{animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
@@ -91,7 +93,7 @@ button.lr:hover{background:rgba(255,255,255,.05)}
 
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:18px 28px;margin:0 0 26px;padding:18px 0;border-block:1px solid rgba(205,238,252,.3)}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 40px;align-items:start;margin-top:14px}
-.duo .lr{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) minmax(0,7.5em)}
+.duo .lr{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) minmax(0,9.5em)}
 .hcard{background:var(--bg);color:var(--ink);border-radius:10px;padding:18px 20px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .hcard h3{margin:0 0 4px;font-size:18px}.hcard .small{margin:0 0 6px}
 @media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
@@ -470,7 +472,7 @@ function heroAll(){
  const cv=covered(),sv=H.sv,u=IND[sv].u,all=vals('',sv);
  const rows=Object.entries(PAYS).map(([pc,n])=>{const vs=vals(pc,sv);return{pc,n,vs,m:vs.length?Math.min(...vs.map(x=>x.v)):Infinity}}).sort((a,b)=>a.m-b.m||(cv.includes(b.pc)-cv.includes(a.pc)));
  const lr=rows.map(r=>({act:r.pc,off:!r.vs.length,lab:flag(r.pc)+esc(r.n),pts:r.vs.map(x=>({v:x.v,t:`${OPS[x.op].s} : ${fmt(x.v,0)} ${u}`})),
-  val:r.vs.length?`${span(r.vs)}<small>${r.vs.length>1?r.vs.length+' opérateurs':esc(OPS[r.vs[0].op].s)}</small>`:(cv.includes(r.pc)?'non trouvé':'à relever')}));
+  val:r.vs.length?`${span(r.vs)}<span class="u">${u}</span><small>Opérateur${r.vs.length>1?'s':''} : ${r.vs.map(x=>esc(OPS[x.op].s)).join(', ')}${r.vs.length<opsOf(r.pc).length?`<br><b class="warn">⚠ ${r.vs.length} relevé${r.vs.length>1?'s':''} sur ${opsOf(r.pc).length}</b>`:''}</small>`:(cv.includes(r.pc)?'non trouvé':'à relever')}));
  const pend=S.queue.length,rob=robErr().length+robMod().length;
  return `${paysBar()}
  <h2>${all.length?`${HEAD[sv]} ${rng(all.map(x=>x.v))} ${u} selon le pays et l'opérateur`:`${IND[sv].n} : aucun tarif relevé`}</h2>
