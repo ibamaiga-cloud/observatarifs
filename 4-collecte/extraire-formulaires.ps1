@@ -36,7 +36,20 @@ $CH = @(
   @{ s = 'autres'; m = '(?i)recettes per.ues sur les transferts'; c = 'mm_recettes_transferts' }
   @{ s = 'autres'; m = '(?i)recettes per.ues sur paiements'; c = 'mm_recettes_paiements' }
 )
-$RANG = @{ 'ca_global' = @('fixe', 'mobile', 'internet'); 'arpu' = @('fixe', 'mobile', 'internet') }
+# bornes larges par champ, pour refuser un chiffre voisin qui appartient manifestement à un autre champ (Moov : montants en millions)
+function Test-Plausible([string]$code, [double]$v, [string]$op) {
+  $m = if ($op -eq 'moov' -and $code -match '^(ca_|investissement)') { 1e-6 } else { 1 }
+  switch -regex ($code) {
+    '^fixe_lignes$' { return $v -ge 1000 }
+    '^ca_global' { return $v -ge 1e7 * $m }
+    '^arpu' { return $v -ge 100 -and $v -le 100000 }
+    '^effectif_total$' { return $v -ge 20 }
+    '^(internet_mobile|mobile_|mm_clients)' { return $v -ge 10000 }
+    '^(investissement|mm_recettes)' { return $v -ge 1e5 * $m }
+    '^couverture' { return $v -ge 0 -and $v -le 100 }
+    default { return $true }
+  }
+}$RANG = @{ 'ca_global' = @('fixe', 'mobile', 'internet'); 'arpu' = @('fixe', 'mobile', 'internet') }
 $res = New-Object System.Collections.Generic.List[object]; $journal = New-Object System.Collections.Generic.List[string]
 foreach ($f in Get-ChildItem $Lignes -Filter *.txt) {
   $n = $f.BaseName; $L = [IO.File]::ReadAllLines($f.FullName)
@@ -54,7 +67,7 @@ foreach ($f in Get-ChildItem $Lignes -Filter *.txt) {
   $sansTitres = -not @($items | Where-Object sec).Count
   if ($sansTitres) { $journal.Add("$n : pas de titres de section, champs repérés par libellé seul"); foreach ($it in $items) { $it.sec = 'tout' } }
   # 2) repère les champs ; une valeur seule sur sa ligne (PDF décalé) est rattachée dans l'ordre aux champs restés sans valeur de la même section
-  $vu = @{}; $att = @{}; $orph = @{}
+  $vu = @{}; $att = @{}; $orph = @{}; $champ = @{}
   for ($i = 0; $i -lt $items.Count; $i++) {
     $it = $items[$i]; if (-not $it.sec) { continue }
     if (-not $it.lab -and $it.vals.Count) { if (-not $orph[$it.sec]) { $orph[$it.sec] = New-Object System.Collections.ArrayList }; [void]$orph[$it.sec].Add($it); continue }
@@ -64,7 +77,7 @@ foreach ($f in Get-ChildItem $Lignes -Filter *.txt) {
       if ($code -match '\{n\}') { $b = $code -replace '_\{n\}', ''; $vu[$b] = 1 + [int]$vu[$b]; $suf = if ($it.lab -match '(?i)fixe') { 'fixe' } elseif ($it.lab -match '(?i)mobile') { 'mobile' } elseif ($it.lab -match '(?i)internet|donn') { 'internet' } else { $RANG[$b][$vu[$b] - 1] }; $code = "${b}_$suf" }
       if ($res | Where-Object { $_.fichier -eq $n -and $_.code -eq $code }) { break }
       $vv = $it.vals; if (-not $vv.Count -and $it.lab -match '(?<=\D)(\d{1,3}(?: \d{3})+)\s*$') { $vv = @(ConvertTo-Nombre $Matches[1]) }   # « Total lignes fixes : IMS 12 345 »
-      $e = [pscustomobject]@{ fichier = $n; op = $op; q = $q; code = $code; vals = $vv; mode = 'ligne' }
+      $champ[$i] = 1; $e = [pscustomobject]@{ fichier = $n; op = $op; q = $q; code = $code; vals = $vv; mode = 'ligne'; i = $i }
       if (-not $vv.Count) { $e.mode = 'apparié'; if (-not $att[$it.sec]) { $att[$it.sec] = New-Object System.Collections.ArrayList }; [void]$att[$it.sec].Add($e) }
       # Orange : le total des hommes est imprimé une ligne plus haut que celui des femmes
       if ($code -eq 'effectif_total' -and $it.vals.Count -eq 1 -and $i -gt 0 -and -not $items[$i - 1].lab -and $items[$i - 1].vals.Count -eq 1) { $e.vals = @($it.vals[0], $items[$i - 1].vals[0]) }
@@ -74,7 +87,20 @@ foreach ($f in Get-ChildItem $Lignes -Filter *.txt) {
   foreach ($s in $att.Keys) {
     $a = $att[$s]; $o = $orph[$s]
     if ($o -and $o.Count -eq $a.Count) { for ($k = 0; $k -lt $a.Count; $k++) { $a[$k].vals = $o[$k].vals } }
-    else { $journal.Add("$n : section $s, $($a.Count) champ(s) sans valeur et $([int]$o.Count) valeur(s) isolée(s) : non appariés ($(($a | ForEach-Object code) -join ', '))") }
+  }
+  # 3) champ toujours sans valeur : la valeur imprimée juste au-dessus ou au-dessous de son libellé (PDF décalé), sans franchir le libellé d'un autre champ
+  $pris = @{}
+  foreach ($e in @($res | Where-Object { $_.fichier -eq $n -and -not $_.vals.Count })) {
+    foreach ($d in -1, 1) {
+      $j = $e.i + $d; if ($j -lt 0 -or $j -ge $items.Count -or $pris[$j]) { continue }
+      $x = $items[$j]; if ($champ[$j]) { continue }
+      $vv = if (-not $x.lab -and $x.vals.Count) { $x.vals } elseif ($x.lab -match '^[A-Za-z]{1,5} (\d{1,3}(?: \d{3})+)$') { @(ConvertTo-Nombre $Matches[1]) } else { $null }
+      # une seule valeur, ni pourcentage ni N/A, et d'un ordre de grandeur possible pour ce champ ; sinon rien plutôt qu'un chiffre d'une autre ligne
+      if ($null -eq $vv) { $vv = @() } else { $vv = @($vv) }   # PowerShell 5.1 : un objet seul n'a pas de .Count
+      if ($vv.Count -and ($vv.Count -ne 1 -or $vv[0] -eq 'vide' -or $vv[0].pc -or -not (Test-Plausible $e.code $vv[0].v $op))) { $journal.Add("$n : $($e.code), valeur voisine « $($x.l.Trim()) » rejetée"); $vv = $null }
+      if ($vv.Count) { $e.vals = $vv; $e.mode = 'voisin'; $pris[$j] = 1; $journal.Add("$n : $($e.code) lu sur la ligne voisine « $($x.l.Trim()) »"); break }
+    }
+    if (-not $e.vals.Count) { $journal.Add("$n : $($e.code) sans valeur dans le formulaire") }
   }
 }
 # 3) valeur retenue : la plus utile selon le champ ; Moov déclare ses montants en millions
@@ -87,6 +113,7 @@ $donnees = foreach ($e in $res) {
     '^couverture' { if ($vs[0].pc) { $vs[0].v } elseif ($vs[0].v -le 1) { $vs[0].v * 100 } else { $vs[0].v } }
     default { $vs[0].v }
   }
+  if ($v -ne 0 -and -not (Test-Plausible $e.code $v $e.op)) { $journal.Add("$($e.fichier) : $($e.code) = $v écarté, ordre de grandeur impossible pour ce champ (chiffre d'une autre ligne)"); continue }
   $u = if ($e.code -match '^couverture') { '%' } elseif ($e.code -match '^(ca_|investissement|mm_recettes)') { 'FCFA' } elseif ($e.code -match '^arpu') { 'FCFA/mois' } else { 'nombre' }
   [pscustomobject]@{ operateur = $e.op; indicateur = $e.code; trimestre = $e.q; valeur = $v; unite = $u; fichier = $e.fichier; mode = $e.mode }
 }
