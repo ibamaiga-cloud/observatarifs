@@ -162,10 +162,10 @@ ul.al li.w::before{background:var(--coral)}
 .sbar select option{color:#0f1b18;background:#fff}
 .sbar .per{font-size:14px;color:#cdeefc;margin-right:auto}
 .sbar .dlb{min-height:36px;border-radius:999px;background:#00adef;color:#05324f;border:0;font-weight:600;padding:6px 16px}
-.rubs{display:flex;gap:4px 24px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:6px 0 20px}
-.rubs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 0;min-height:0;color:var(--mut);font:inherit;font-size:15px;white-space:nowrap;cursor:pointer}
-.rubs button:hover{color:var(--ink);border-bottom-color:rgba(0,173,239,.45)}
-.rubs button[aria-current=page]{color:var(--ink);font-weight:600;border-bottom-color:#00adef}
+.rubs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.rubs button{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;color:var(--ink);font:inherit;font-size:15px;white-space:nowrap;cursor:pointer}
+.rubs button:hover{border-color:#00adef}
+.rubs button[aria-current=page]{background:#00adef;border-color:#00adef;color:#fff;font-weight:600}
 .kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 18px}
 .kp{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;padding:14px 16px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:0}
 .kp:hover{border-color:#00adef}.kp.st{cursor:default}.kp.st:hover{border-color:var(--line)}
@@ -219,7 +219,7 @@ footer .pied .acts{margin:0 0 0 auto}
 </header>
 <section id="hero" class="band" hidden><div class="in" id="heroin"></div></section>
 <main class="band"><div class="in" id="view"></div></main>
-<footer class="band"><nav id="nav2" class="in" aria-label="Gestion des tarifs"><a href="#catalogue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Catalogue</a><a href="#validation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Validation</span></a><a href="#saisie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>Saisie et import</a></nav><div class="in pied"><div><span id="dsrc"></span><span>Les validations faites ici restent dans votre navigateur jusqu’à leur report dans releves.csv.</span></div><div class="acts"><button class="alt" data-act="reload">Relire les fichiers CSV</button><button class="alt" data-act="reset">Tout réinitialiser</button></div></div></footer>
+<footer class="band"><nav id="nav2" class="in" aria-label="Gestion des tarifs"><a href="#catalogue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Catalogue</a><a href="#validation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Validation</span></a><a href="#saisie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>Saisie et import</a><a href="#methodologie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Méthodologie</a></nav><div class="in pied"><div><span id="dsrc"></span><span>Les validations faites ici restent dans votre navigateur jusqu’à leur report dans releves.csv.</span></div><div class="acts"><button class="alt" data-act="reload">Relire les fichiers CSV</button><button class="alt" data-act="reset">Tout réinitialiser</button></div></div></footer>
 <script>
 {
 const OPS={},SRC={};
@@ -329,6 +329,7 @@ async function fetchAll(){
   try{const t={};for(const f of FILES){const r=await fetch(d+f+'.csv',{cache:'no-store'});if(!r.ok)throw 0;t[f]=await r.text()}
    try{const r=await fetch(d+'collecte.csv',{cache:'no-store'});t.collecte=r.ok?await r.text():''}catch(e){t.collecte=''}
    try{const r=await fetch(d+'indicateurs.csv',{cache:'no-store'});t.indicateurs=r.ok?await r.text():''}catch(e){t.indicateurs=''}
+   try{const r=await fetch(d+'indicateurs-detail.csv',{cache:'no-store'});t.detail=r.ok?await r.text():''}catch(e){t.detail=''}
    return {texts:t,from:d}}catch(e){}
  }
  return null;
@@ -342,6 +343,9 @@ function useData(texts,from){
  const seen={};ROB=[];for(const r of COL)if(!seen[r.robot]){seen[r.robot]=1;ROB.push(r)}
  ROB.sort((a,b)=>(a.code_pays+a.nom).localeCompare(b.code_pays+b.nom,'fr'));
  STAT=parseCSV(texts.indicateurs||'').filter(r=>IS[r.indicateur]&&/^\d{4}$/.test(r.annee)).map(r=>({op:r.operateur,seg:r.segment,ind:r.indicateur,q:r.annee+r.trimestre,v:num(r.valeur)})).filter(r=>isFinite(r.v));
+ // indicateurs tirés des formulaires bruts (extraire-formulaires.ps1) ; un seul relevé par opérateur, trimestre et segment
+ const vu={};for(const r of parseCSV(texts.detail||'')){const m=DET[r.indicateur],q=r.trimestre,k=[r.operateur,m&&m[0],m&&m[1],q].join('|');
+  if(!m||!/^\d{4}T\d$/.test(q)||vu[k]||!isFinite(num(r.valeur)))continue;vu[k]=1;STAT.push({op:r.operateur,ind:m[0],seg:m[1],q,v:num(r.valeur)})}
  try{localStorage.setItem(KEY+'-csv',JSON.stringify(texts))}catch(e){}
 }
 async function loadData(){
@@ -658,20 +662,27 @@ V.robots=()=>{
 };
 
 // ---- Tableau de bord statistique : 1-donnees/indicateurs.csv (statistiques trimestrielles des opérateurs, Mali) ----
-const IS={ca:{n:"Chiffre d'affaires",u:'FCFA',seg:1},parc_mobile:{n:'Abonnés mobile',u:'abonnés'},internet_mobile:{n:'Internet mobile',u:'abonnés'},internet_fixe:{n:'Internet fixe',u:'abonnés'},parc_fixe:{n:'Téléphonie fixe',u:'abonnés'},mobile_money:{n:'Mobile money',u:'comptes'},investissements:{n:'Investissements',u:'FCFA',seg:1},effectifs:{n:'Effectifs',u:'salariés'}};
-const RUB={vue:{n:"Vue d'ensemble"},rev:{n:'Revenus',i:['ca']},mob:{n:'Mobile',i:['parc_mobile']},int:{n:'Internet',i:['internet_mobile','internet_fixe']},fix:{n:'Fixe',i:['parc_fixe']},mm:{n:'Mobile money',i:['mobile_money']},inv:{n:'Investissements et emploi',i:['investissements','effectifs']},met:{n:'Méthodologie'}};
-const SEGC={Mobile:'#00adef',Internet:'#7048e8',Fixe:'#8a99a6','Autres investissements':'#2f9e44'};
+const IS={ca:{n:"Chiffre d'affaires",u:'FCFA',seg:1},parc_mobile:{n:'Abonnés mobile',u:'abonnés'},internet_mobile:{n:'Internet mobile',u:'abonnés'},internet_fixe:{n:'Internet fixe',u:'abonnés'},parc_fixe:{n:'Téléphonie fixe',u:'abonnés'},mobile_money:{n:'Mobile money',u:'comptes'},investissements:{n:'Investissements',u:'FCFA',seg:1},effectifs:{n:'Effectifs',u:'salariés'},
+ // tirés des formulaires bruts ; moy : taux ou moyenne par opérateur, sans total de marché
+ formule:{n:'Abonnés mobile par formule',u:'abonnés',seg:1},arpu_dec:{n:'Revenu mobile par abonné déclaré',u:'FCFA/mois',moy:1},smart:{n:'Internet mobile sur smartphone',u:'abonnés'},
+ c2g:{n:'Couverture 2G',u:'%',moy:1},c3g:{n:'Couverture 3G',u:'%',moy:1},c4g:{n:'Couverture 4G',u:'%',moy:1},cint:{n:'Couverture internet',u:'%',moy:1},mm_rec:{n:'Recettes mobile money',u:'FCFA',seg:1}};
+const DET={mobile_prepaye:['formule','Prépayé'],mobile_postpaye:['formule','Postpayé'],arpu_mobile:['arpu_dec','Total'],internet_mobile_smartphones:['smart','Total'],couverture_2g:['c2g','Total'],couverture_3g:['c3g','Total'],couverture_4g:['c4g','Total'],couverture_internet:['cint','Total'],
+ mm_recettes_depots:['mm_rec','Dépôts'],mm_recettes_retraits:['mm_rec','Retraits'],mm_recettes_transferts:['mm_rec','Transferts'],mm_recettes_paiements:['mm_rec','Paiements']};
+const RUB={vue:{n:"Vue d'ensemble"},rev:{n:'Revenus',i:['ca']},mob:{n:'Mobile',i:['parc_mobile','formule','arpu_dec']},mm:{n:'Mobile money',i:['mobile_money','mm_rec']},int:{n:'Internet',i:['internet_mobile','smart','internet_fixe']},fix:{n:'Fixe',i:['parc_fixe']},couv:{n:'Couverture',i:['c2g','c3g','c4g','cint']},inv:{n:'Investissements et emploi',i:['investissements','effectifs']}};
+const SEGC={Mobile:'#00adef',Internet:'#7048e8',Fixe:'#8a99a6','Autres investissements':'#2f9e44',Prépayé:'#00adef',Postpayé:'#7048e8',Dépôts:'#00adef',Retraits:'#7048e8',Transferts:'#2f9e44',Paiements:'#e8590c'};
 // anomalies que le contrôle automatique (valeur inchangée, hors effectifs, souvent stables) ne voit pas ; relevées par extraire-statistiques.ps1
-const ANOM=[{q:'2024T3',op:'orange',ind:'ca',t:"identique, à l'arrondi près, au T4 2023 : recopie probable"},{q:'2025T3',op:'orange',ind:'parc_fixe',t:'valeur révisée dans le classeur du T4 2025'}];
+const ANOM=[{q:'2024T3',op:'orange',ind:'ca',t:"identique, à l'arrondi près, au T4 2023 : recopie probable"},{q:'2025T3',op:'orange',ind:'parc_fixe',t:'valeur révisée dans le classeur du T4 2025 ; le formulaire de l\'opérateur donne un parc bien plus élevé'},
+ {q:'2025T2',op:'orange',ind:'parc_fixe',t:'le formulaire de l\'opérateur donne un parc bien plus élevé'},{q:'2026T1',op:'orange',ind:'parc_fixe',t:'le formulaire de l\'opérateur donne un parc bien plus bas'},
+ {q:'2026T2',op:'moov',ind:'ca',t:'chiffre d\'affaires fixe dix fois plus bas que dans le formulaire de l\'opérateur'}];
 const SOPS=['orange','moov','telecel'];
 let STAT=[];Object.assign(H,{st:'vue',sq:'',sop:'',sm:'l'});
 const qLab=q=>String(q).replace(/^(\d{4})T(\d)$/,'T$2 $1');
-const big=(v,u,c)=>u==='FCFA'?`${fmt(v/1e9,1)} Mds${c?'':' FCFA'}`:v>=1e6?`${fmt(v/1e6,2)} M ${u}`:`${fmt(v)} ${u}`;
+const big=(v,u,c)=>u==='%'?`${fmt(v,1)} %`:u==='FCFA/mois'?`${fmt(v)} FCFA/mois`:u==='FCFA'?`${fmt(v/1e9,1)} Mds${c?'':' FCFA'}`:v>=1e6?`${fmt(v/1e6,2)} M ${u}`:`${fmt(v)} ${u}`;
 const stQs=()=>[...new Set(STAT.map(r=>r.q))].sort();
 const qsUp=()=>stQs().filter(q=>!H.sq||q<=H.sq);
 const qOff=(q,n)=>{const qs=stQs(),i=qs.indexOf(q);return i<0?undefined:qs[i-n]};
 // valeur d'un indicateur : un opérateur (ou tous), un trimestre, un segment (ou la somme des segments)
-const stV=(ind,q,op,seg)=>{const xs=STAT.filter(r=>r.ind===ind&&r.q===q&&(!op||r.op===op)&&(!seg||r.seg===seg));return xs.length?xs.reduce((a,r)=>a+r.v,0):null};
+const stV=(ind,q,op,seg)=>{if(!op&&IS[ind]?.moy)return null;const xs=STAT.filter(r=>r.ind===ind&&r.q===q&&(!op||r.op===op)&&(!seg||r.seg===seg));return xs.length?xs.reduce((a,r)=>a+r.v,0):null};
 const stOps=ind=>SOPS.filter(o=>STAT.some(r=>r.ind===ind&&r.op===o&&r.v));
 const vpct=(a,b)=>a&&b!=null?`${b>=a?'+':'−'}${fmt(Math.abs(b/a-1)*100,1)} %`:null;
 const pcs=(a,b)=>vpct(a,b)?`<span class="var">${vpct(a,b)}</span>`:'—';
@@ -681,7 +692,7 @@ const hhi=(ind,q)=>{const t=stV(ind,q);return t?stOps(ind).reduce((a,o)=>a+((stV
 const vw=()=>$('view').clientWidth||900;
 function flags(ind,q,op){
  const out=ANOM.filter(a=>a.ind===ind&&a.q===q&&a.op===op).map(a=>a.t),p=qOff(q,1);
- if(p&&ind!=='effectifs')for(const r of STAT)if(r.ind===ind&&r.q===q&&r.op===op&&r.v){const o=STAT.find(x=>x.ind===ind&&x.q===p&&x.op===op&&x.seg===r.seg);if(o&&o.v===r.v)out.push(`${r.seg==='Total'?'valeur inchangée':'segment '+r.seg+' inchangé'} par rapport au ${qLab(p)}`)}
+ if(p&&ind!=='effectifs'&&!IS[ind].moy)for(const r of STAT)if(r.ind===ind&&r.q===q&&r.op===op&&r.v){const o=STAT.find(x=>x.ind===ind&&x.q===p&&x.op===op&&x.seg===r.seg);if(o&&o.v===r.v)out.push(`${r.seg==='Total'?'valeur inchangée':'segment '+r.seg+' inchangé'} par rapport au ${qLab(p)}`)}
  return out;
 }
 const allFlags=()=>qsUp().flatMap(x=>Object.keys(IS).flatMap(ind=>SOPS.flatMap(o=>flags(ind,x,o).map(t=>({q:x,o,ind,t})))));
@@ -695,7 +706,7 @@ function sChart(ser,u,mode,label,w){
  const all=S2.flatMap(s=>stk?s.t:s.v).filter(x=>x!=null);if(!all.length||!Math.max(...all))return '<p class="empty">Aucune donnée pour cette sélection.</p>';
  const W=Math.max(300,Math.round(w)),sm=W<560,T=14,B=30,L=sm?50:64,R=sm||stk?16:120,Hh=sm?260:320;
  const sc=pc?1:u==='FCFA'?1e9:Math.max(...all)>=1e6?1e6:1,su=pc?' %':u==='FCFA'?' Mds':sc===1e6?' M':'';
- let hi=pc?100:Math.max(...all)/sc*1.08;const raw=hi/4,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(m=>m*mag>=raw)*mag;if(!pc)hi=Math.ceil(hi/st)*st;
+ let hi=pc||u==='%'?100:Math.max(...all)/sc*1.08;const raw=hi/4,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(m=>m*mag>=raw)*mag;if(!pc)hi=Math.ceil(hi/st)*st;
  const X=i=>L+i*(W-L-R)/Math.max(1,qs.length-1),Y=v=>T+(hi-v/sc)/hi*(Hh-T-B),bw=(W-L-R)/Math.max(1,qs.length-1);
  const yt=[];for(let v=0;v<=hi+1e-9;v+=st)yt.push(v);
  const pt=a=>a.map((x,i)=>x==null?null:`${X(i).toFixed(1)},${Y(x).toFixed(1)}`);
@@ -714,8 +725,8 @@ function sChart(ser,u,mode,label,w){
 }
 const opSer=(ind,ops)=>ops.map(o=>({n:OPS[o]?.n||o,s:OPS[o]?.s||o,c:OPS[o]?.c||'#5b6b7f',vals:qsUp().map(q=>stV(ind,q,o))}));
 const segSer=(ind,op)=>[...new Set(STAT.filter(r=>r.ind===ind&&(!op||r.op===op)).map(r=>r.seg))].map(s=>({n:s,s,c:SEGC[s]||'#5b6b7f',vals:qsUp().map(q=>stV(ind,q,op||null,s))}));
-const curMode=ind=>H.sm==='g'&&!IS[ind].seg?'l':H.sm;
-const modes=ind=>`<div class="seg clair" role="group" aria-label="Type de graphique">${[['l','Courbes'],['e','Aires empilées'],['p','Parts en %'],...(IS[ind].seg?[['g','Par segment']]:[])].map(([k,n])=>`<button data-act="smode" data-id="${k}" aria-pressed="${curMode(ind)===k}">${n}</button>`).join('')}</div>`;
+const curMode=ind=>IS[ind].moy||H.sm==='g'&&!IS[ind].seg?'l':H.sm;
+const modes=ind=>IS[ind].moy?'':`<div class="seg clair" role="group" aria-label="Type de graphique">${[['l','Courbes'],['e','Aires empilées'],['p','Parts en %'],...(IS[ind].seg?[['g','Par segment']]:[])].map(([k,n])=>`<button data-act="smode" data-id="${k}" aria-pressed="${curMode(ind)===k}">${n}</button>`).join('')}</div>`;
 const indChart=(ind,w)=>{const m=curMode(ind);return m==='g'?sChart(segSer(ind),IS[ind].u,'e',`${IS[ind].n} par segment`,w):sChart(opSer(ind,stOps(ind)),IS[ind].u,m,`${IS[ind].n} par opérateur`,w)};
 const KP=[...['ca','parc_mobile','internet_mobile','mobile_money'].map(k=>({n:IS[k].n,f:q=>stV(k,q),fm:v=>big(v,IS[k].u),r:{ca:'rev',parc_mobile:'mob',internet_mobile:'int',mobile_money:'mm'}[k]})),
  {n:'Revenu mobile par abonné',f:q=>arpu(q),fm:v=>`${fmt(v)} FCFA/mois`,r:'mob',d:()=>'indicateur calculé (voir Méthodologie)'},
@@ -737,12 +748,12 @@ const shareBars=q=>['ca','parc_mobile','internet_mobile','mobile_money'].map(k=>
  +`<div class="legend">${SOPS.map(o=>`<span><i style="background:${OPS[o].c}"></i>${esc(OPS[o].s)}</span>`).join('')}</div>`;
 function dTable(ind){
  const qs=qsUp(),u=IS[ind].u,ops=stOps(ind),segs=IS[ind].seg?[...new Set(STAT.filter(r=>r.ind===ind).map(r=>r.seg))]:[];
- const c=v=>v==null?'—':u==='FCFA'?(v/1e9).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}):fmt(v);
+ const c=v=>v==null?'—':u==='%'?fmt(v,1):u==='FCFA'?(v/1e9).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}):fmt(v);
  const cell=(v,fl)=>`<td class="n">${c(v)}${fl&&fl.length?` <span class="avf" title="À vérifier : ${esc(fl.join(' ; '))}" aria-label="À vérifier : ${esc(fl.join(' ; '))}">!</span>`:''}</td>`;
  const rows=ops.flatMap(o=>[`<tr><td>${opCell(o)}</td>${qs.map(x=>cell(stV(ind,x,o),flags(ind,x,o))).join('')}</tr>`,
   ...segs.filter(s=>STAT.some(r=>r.ind===ind&&r.op===o&&r.seg===s)).map(s=>`<tr class="sub"><td>${esc(s)}</td>${qs.map(x=>cell(stV(ind,x,o,s))).join('')}</tr>`)]);
  return `<div class="scroll"><table class="dt"><thead><tr><th>${u==='FCFA'?'Mds FCFA':'Opérateur'}</th>${qs.map(x=>`<th class="n">${qLab(x)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}
-  <tr class="tot"><td><strong>Marché</strong></td>${qs.map(x=>`<td class="n"><strong>${c(stV(ind,x))}</strong></td>`).join('')}</tr></tbody></table></div>`;
+  ${IS[ind].moy?'':`<tr class="tot"><td><strong>Marché</strong></td>${qs.map(x=>`<td class="n"><strong>${c(stV(ind,x))}</strong></td>`).join('')}</tr>`}</tbody></table></div>`;
 }
 function vue(q){
  const fl=allFlags(),two=vw()>=1000,w=two?(vw()-14)*.6-38:vw()-38;
@@ -755,7 +766,7 @@ function rubView(rk,q){
  const p=qOff(q,1),a=qOff(q,4);
  return RUB[rk].i.map(ind=>{const u=IS[ind].u,t=stV(ind,q);
   const mt=(n,f,o)=>{const v=f(q);return `<div class="kp st"><span>${n}</span><b>${v==null?'—':big(v,u)}</b><small>${pcs(f(p),v)} sur un trimestre · ${pcs(f(a),v)} sur un an</small>${o&&t&&v!=null?`<small>Part de marché : ${fmt(v/t*100,1)} %</small>`:''}</div>`};
-  return `<h3>${IS[ind].n}</h3><div class="kps">${mt('Marché',x=>stV(ind,x))}${stOps(ind).map(o=>mt(esc(OPS[o].n),x=>stV(ind,x,o),o)).join('')}</div>
+  return `<h3>${IS[ind].n}</h3><div class="kps">${IS[ind].moy?'':mt('Marché',x=>stV(ind,x))}${stOps(ind).map(o=>mt(esc(OPS[o].n),x=>stV(ind,x,o),o)).join('')}</div>
   <div class="card"><h3>Évolution par trimestre</h3>${modes(ind)}${indChart(ind,vw()-40)}</div>
   <h3>Données trimestrielles${u==='FCFA'?' (milliards de FCFA)':''}</h3>${dTable(ind)}`}).join('');
 }
@@ -766,12 +777,13 @@ function fiche(o,q){
  ${ar?`<div class="kp st"><span>Revenu mobile par abonné</span><b>${fmt(ar)} FCFA/mois</b><small>${pcs(arpu(a,o),ar)} sur un an · marché : ${fmt(arpu(q))} FCFA/mois</small>${spark(qsUp().map(x=>arpu(x,o)))}</div>`:''}</div>
  <div class="card"><h3>Chiffre d'affaires par segment</h3>${sChart(segSer('ca',o),'FCFA','e',`Chiffre d'affaires de ${OPS[o]?.n||o} par segment`,vw()-40)}</div>`;
 }
-const met=()=>`<div class="card"><h3>Sources</h3><p>Statistiques trimestrielles transmises par Orange Mali, Moov Africa Malitel (SOTELMA dans les classeurs antérieurs à fin 2025) et Telecel Mali (ATEL), consolidées dans les classeurs « Données Opérateur ». Le script <code>4-collecte/extraire-statistiques.ps1</code> les lit et produit <code>1-donnees/indicateurs.csv</code>. Ces données restent sur le poste de l'observatoire et ne sont pas publiées en ligne.</p>
+const met=()=>`<div class="card"><h3>Sources</h3><p>Statistiques trimestrielles transmises par Orange Mali, Moov Africa Malitel (SOTELMA dans les classeurs antérieurs à fin 2025) et Telecel Mali (ATEL), consolidées dans les classeurs « Données Opérateur ». Le script <code>4-collecte/extraire-statistiques.ps1</code> les lit et produit <code>1-donnees/indicateurs.csv</code>. Les abonnés par formule, l'internet sur smartphone, le revenu par abonné déclaré, la couverture et les recettes mobile money viennent des formulaires bruts de chaque opérateur, lus par <code>4-collecte/extraire-formulaires.ps1</code> dans <code>1-donnees/indicateurs-detail.csv</code> ; un formulaire non rempli laisse le trimestre vide. Ces données restent sur le poste de l'observatoire et ne sont pas publiées en ligne.</p>
  <h3>Définitions</h3><ul>
  <li>Chiffre d'affaires : revenus déclarés pour le trimestre, par segment (mobile, internet, fixe), en FCFA.</li>
  <li>Abonnés : parc déclaré pour le trimestre (mobile, internet mobile, internet fixe, téléphonie fixe). Mobile money : comptes déclarés.</li>
  <li>Investissements : montants déclarés pour le trimestre, par segment. Effectifs : salariés déclarés.</li>
  <li>Revenu mobile par abonné : chiffre d'affaires mobile du trimestre ÷ abonnés mobile ÷ 3, en FCFA par mois.</li>
+ <li>Couverture : taux déclaré par chaque opérateur, en %. Comme le revenu par abonné déclaré, il n'a pas de total de marché.</li>
  <li>Indice de concentration HHI : somme des carrés des parts de marché en %, de 0 à 10 000. Au-delà de 2 500 (seuil couramment retenu), le marché est dit très concentré.</li>
  <li>Variations : sur un trimestre, par rapport au trimestre précédent ; sur un an, par rapport au même trimestre de l'année précédente.</li></ul>
  <h3>Contrôles</h3><p>Toute valeur identique à celle du trimestre précédent est signalée à vérifier, de même que les anomalies relevées lors de l'extraction (recopie, révision). Dans les tableaux, le point d'exclamation orange en donne la raison au survol.</p></div>`;
@@ -787,8 +799,9 @@ V.statistique=()=>{
  <label>Opérateur <select id="ssop"><option value="">Tous</option>${SOPS.map(o=>`<option value="${o}"${H.sop===o?' selected':''}>${esc(OPS[o]?.n||o)}</option>`).join('')}</select></label>
  <span class="per">Période : ${qLab(qs[0])} – ${qLab(q)}</span><button class="dlb" data-act="sdl">Télécharger les données (CSV)</button></div>
  <nav class="rubs" aria-label="Rubriques">${Object.entries(RUB).map(([k,r])=>`<button data-act="srub" data-id="${k}" aria-current="${!H.sop&&H.st===k?'page':'false'}">${r.n}</button>`).join('')}</nav>
- ${H.sop?fiche(H.sop,q):H.st==='vue'?vue(q):H.st==='met'?met():rubView(H.st,q)}`;
+ ${H.sop?fiche(H.sop,q):H.st==='vue'||!RUB[H.st]?vue(q):rubView(H.st,q)}`;
 };
+V.methodologie=()=>`<h2>Méthodologie</h2><p class="mut">Sources, définitions et contrôles du tableau de bord statistique.</p>${met()}`;
 V.journal=()=>`<h2>Journal d'audit</h2><p class="mut">Toutes les saisies, validations, rejets et collectes, du plus récent au plus ancien.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Auteur</th><th>Action</th></tr></thead><tbody>
  ${S.log.map(l=>`<tr><td>${dfr(l.at)}</td><td>${esc(l.who)}</td><td>${esc(l.what)}</td></tr>`).join('')}
@@ -918,7 +931,7 @@ window.addEventListener('hashchange',render);
 // infobulle des graphiques : date survolée et valeur de chaque série
 document.addEventListener('pointermove',e=>{
  const w=e.target.closest&&e.target.closest('.chart');
- for(const t of document.querySelectorAll('.chart'))if(t!==w){t.querySelector('.tip').hidden=true;t.querySelector('.cx')?.setAttribute('visibility','hidden')}
+ for(const t of document.querySelectorAll('.chart'))if(t!==w){const tp=t.querySelector('.tip');if(tp)tp.hidden=true;t.querySelector('.cx')?.setAttribute('visibility','hidden')}
  const c=w&&CH[w.dataset.ch];if(!c)return;
  const r=w.querySelector('svg').getBoundingClientRect(),x=e.clientX-r.left,tip=w.querySelector('.tip'),cx=w.querySelector('.cx');
  if(x<c.L||x>c.W-c.R){tip.hidden=true;cx.setAttribute('visibility','hidden');return}

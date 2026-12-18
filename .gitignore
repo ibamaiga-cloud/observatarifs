@@ -18,3 +18,4 @@ desktop.ini
 1-donnees/statistiques/*
 !1-donnees/statistiques/LISEZMOI.txt
 1-donnees/indicateurs.csv
+1-donnees/indicateurs-detail.csv
