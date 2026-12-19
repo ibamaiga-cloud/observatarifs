@@ -4,7 +4,7 @@ New-Item -ItemType Directory -Force $Sortie | Out-Null
 $pdftotext = 'C:\Program Files\Git\ucrt64\bin\pdftotext.exe'
 $xl = $null; $wd = $null
 try {
-  foreach ($f in Get-ChildItem $Dossier -File -Filter $Nom | Where-Object { $_.Extension -match '^\.(xlsx|docx?|pdf)$' -and $_.Name -notlike 'Donn*Op*rateur T?_??.xlsx' }) {
+  foreach ($f in Get-ChildItem $Dossier -Recurse -File -Filter $Nom | Where-Object { $_.Extension -match '^\.(xlsx|docx?|pdf)$' -and $_.Name -notlike 'Donn*Op*rateur T?_??.xlsx' }) {
     $L = New-Object System.Collections.Generic.List[string]
     switch -regex ($f.Extension) {
       '\.xlsx$' {

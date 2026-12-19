@@ -1,5 +1,5 @@
 ﻿# Extraction des statistiques trimestrielles des opérateurs (Mali)
-# Lit les classeurs « Données Opérateur Tn_aa.xlsx » de 1-donnees\statistiques (un par trimestre,
+# Lit les classeurs « Données Opérateur Tn_aa.xlsx » de 1-donnees\statistiques\<année> (un par trimestre,
 # préparés par le régulateur) et écrit 1-donnees\indicateurs.csv, une ligne par opérateur,
 # segment, indicateur et trimestre. Lancement : powershell -File extraire-statistiques.ps1
 # Nécessite Excel (lecture par automatisation, fichiers ouverts en lecture seule).
@@ -38,7 +38,7 @@ $x.Visible = $false; $x.DisplayAlerts = $false
 $lignes = New-Object System.Collections.Generic.List[object]
 $alertes = New-Object System.Collections.Generic.List[string]
 try {
-  $fichiers = Get-ChildItem $dossier -Filter 'Donn*Op*rateur T?_??.xlsx'
+  $fichiers = Get-ChildItem $dossier -Recurse -File -Filter 'Donn*Op*rateur T?_??.xlsx'
   foreach ($f in $fichiers) {
     $m = [regex]::Match($f.BaseName, 'T(\d)_(\d\d)$')
     $tri = "T$($m.Groups[1].Value)_$($m.Groups[2].Value)"
