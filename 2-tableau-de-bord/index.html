@@ -688,23 +688,48 @@ const ANOM=[{q:'2024T3',op:'orange',ind:'ca',t:"identique, à l'arrondi près, a
  {q:'2025T2',op:'orange',ind:'parc_fixe',t:'le formulaire de l\'opérateur donne un parc bien plus élevé'},{q:'2026T1',op:'orange',ind:'parc_fixe',t:'le formulaire de l\'opérateur donne un parc bien plus bas'},
  {q:'2026T2',op:'moov',ind:'ca',t:'chiffre d\'affaires fixe dix fois plus bas que dans le formulaire de l\'opérateur'}];
 const SOPS=['orange','moov','telecel'];
-let STAT=[];Object.assign(H,{st:'vue',sq:'',sop:'',sm:'l'});
-const qLab=q=>String(q).replace(/^(\d{4})T(\d)$/,'T$2 $1');
+let STAT=[];Object.assign(H,{st:'vue',sq:'',sop:'',sm:'l',sa:false});
+const qLab=q=>/^\d{4}$/.test(q)?q+(partielle(q)?' partielle':''):String(q).replace(/^(\d{4})T(\d)$/,'T$2 $1');
 const big=(v,u,c)=>u==='%'?`${fmt(v,1)} %`:u==='FCFA/mois'?`${fmt(v)} FCFA/mois`:u==='FCFA'?`${fmt(v/1e9,1)} Mds${c?'':' FCFA'}`:v>=1e6?`${fmt(v/1e6,2)} M ${u}`:`${fmt(v)} ${u}`;
-const stQs=()=>[...new Set(STAT.map(r=>r.q))].sort();
+const triQs=()=>[...new Set(STAT.map(r=>r.q))].sort();
+// une période est un trimestre (2025T4) ou, en affichage annuel (H.sa), une année (2025)
+const stQs=()=>H.sa?[...new Set(triQs().map(q=>q.slice(0,4)))]:triQs();
+const triDe=q=>q?triQs().filter(x=>x.startsWith(q)):[];
+const partielle=a=>triDe(a).length<4;
 const qsUp=()=>stQs().filter(q=>!H.sq||q<=H.sq);
 const qOff=(q,n)=>{const qs=stQs(),i=qs.indexOf(q);return i<0?undefined:qs[i-n]};
+// période de comparaison « sur un an » ; aucune pour une année partielle
+const qAn=q=>H.sa?(partielle(q)?undefined:qOff(q,1)):qOff(q,4);
+const duP=q=>(H.sa?'de ':'du ')+qLab(q);
+const moyenne=xs=>{const v=xs.filter(x=>x!=null);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null};
 // valeur d'un indicateur : un opérateur (ou tous), un trimestre, un segment (ou la somme des segments)
-const stV=(ind,q,op,seg)=>{if(!op&&IS[ind]?.moy)return null;const xs=STAT.filter(r=>r.ind===ind&&r.q===q&&(!op||r.op===op)&&(!seg||r.seg===seg));return xs.length?xs.reduce((a,r)=>a+r.v,0):null};
+const triV=(ind,q,op,seg)=>{if(!op&&IS[ind]?.moy)return null;const xs=STAT.filter(r=>r.ind===ind&&r.q===q&&(!op||r.op===op)&&(!seg||r.seg===seg));return xs.length?xs.reduce((a,r)=>a+r.v,0):null};
+// trimestres qui font la valeur d'une année : tous pour un montant (somme) ou un revenu par abonné (moyenne), le dernier pour un parc ou un taux
+const triUt=(ind,q)=>IS[ind].u.startsWith('FCFA')?triDe(q):triDe(q).slice(-1);
+const stV=(ind,q,op,seg)=>{const xs=triUt(ind,q).map(x=>triV(ind,x,op,seg)).filter(x=>x!=null);return !xs.length?null:IS[ind].u==='FCFA/mois'?moyenne(xs):xs.reduce((a,x)=>a+x,0)};
+// trimestres non déclarés qui rendent une valeur annuelle incomplète
+const trous=(ind,q,op)=>!H.sa||!q?[]:stOps(ind).filter(o=>!op||o===op).flatMap(o=>[...new Set(STAT.filter(r=>r.ind===ind&&r.op===o&&r.v).map(r=>r.seg))].flatMap(s=>{
+ const m=triUt(ind,q).filter(x=>triV(ind,x,o,s)==null);return m.length?[`${op?'':OPS[o].s+' '}${s==='Total'?'':s+' '}${m.map(x=>x.slice(4)).join(', ')}`]:[]}));
+// texte de variation d'une carte
+const varTxt=(f,q,ind,op)=>{const v=f(q),a=qAn(q);
+ if(!H.sa)return `${pcs(f(qOff(q,1)),v)} sur un trimestre · ${pcs(f(a),v)} sur un an`;
+ const m=ind?trous(ind,q,op):[];
+ if(m.length)return `incomplet, non déclaré : ${esc(m.join(' ; '))}`;
+ if(partielle(q))return `${triDe(q).map(x=>x.slice(4)).join(' et ')} seulement, sans comparaison sur un an`;
+ return a&&ind&&trous(ind,a,op).length?`pas de comparaison : ${a} incomplet`:`${pcs(f(a),v)} sur un an`};
 const stOps=ind=>SOPS.filter(o=>STAT.some(r=>r.ind===ind&&r.op===o&&r.v));
 const vpct=(a,b)=>a&&b!=null?`${b>=a?'+':'−'}${fmt(Math.abs(b/a-1)*100,1)} %`:null;
 const pcs=(a,b)=>vpct(a,b)?`<span class="var">${vpct(a,b)}</span>`:'—';
 const ptsTxt=d=>`${d>=0?'+':'−'}${fmt(Math.abs(d),1)} pt`;
-const arpu=(q,op)=>{const c=stV('ca',q,op,'Mobile'),p=stV('parc_mobile',q,op);return c&&p?c/p/3:null};
+const arpu=(q,op)=>moyenne(triDe(q).map(x=>{const c=triV('ca',x,op,'Mobile'),p=triV('parc_mobile',x,op);return c&&p?c/p/3:null}));
 const hhi=(ind,q)=>{const t=stV(ind,q);return t?stOps(ind).reduce((a,o)=>a+((stV(ind,q,o)||0)/t*100)**2,0):null};
 const vw=()=>$('view').clientWidth||900;
 function flags(ind,q,op){
- const out=ANOM.filter(a=>a.ind===ind&&a.q===q&&a.op===op).map(a=>a.t),p=qOff(q,1);
+ if(H.sa){const m=trous(ind,q,op);return [...triUt(ind,q).flatMap(x=>triFlags(ind,x,op).map(t=>`${qLab(x)}, ${t}`)),...(m.length?[`incomplet, non déclaré : ${m.join(' ; ')}`]:[])]}
+ return triFlags(ind,q,op);
+}
+function triFlags(ind,q,op){
+ const tq=triQs(),out=ANOM.filter(a=>a.ind===ind&&a.q===q&&a.op===op).map(a=>a.t),p=tq[tq.indexOf(q)-1];
  if(p&&ind!=='effectifs'&&!IS[ind].moy)for(const r of STAT)if(r.ind===ind&&r.q===q&&r.op===op&&r.v){const o=STAT.find(x=>x.ind===ind&&x.q===p&&x.op===op&&x.seg===r.seg);if(o&&o.v===r.v)out.push(`${r.seg==='Total'?'valeur inchangée':'segment '+r.seg+' inchangé'} par rapport au ${qLab(p)}`)}
  return out;
 }
@@ -726,7 +751,7 @@ function sChart(ser,u,mode,label,w){
  const line=a=>{let d='',on=0;for(const p of pt(a)){if(p==null){on=0;continue}d+=(on?'L':'M')+p+' ';on=1}return d};
  const area=s=>`M${pt(s.t).join(' L')} L${pt(s.b).reverse().join(' L')} Z`;
  const fv=x=>x==null?'—':pc?fmt(x,1)+' %':big(x,u);
- const k=sm?4:2,ends=stk||sm?[]:S2.map(s=>{const i=s.v.map((x,j)=>x==null?-1:j).filter(j=>j>=0).pop();return i==null?null:{s,y:Y(s.v[i])}}).filter(Boolean).sort((a,b)=>a.y-b.y);
+ const k=H.sa?1:sm?4:2,ends=stk||sm?[]:S2.map(s=>{const i=s.v.map((x,j)=>x==null?-1:j).filter(j=>j>=0).pop();return i==null?null:{s,y:Y(s.v[i])}}).filter(Boolean).sort((a,b)=>a.y-b.y);
  for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<18)ends[i].y=ends[i-1].y+18;
  return `<div class="chart"><svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto" role="img" aria-label="${esc(label)}">
   ${yt.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v*sc)}" y2="${Y(v*sc)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v*sc)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${fmt(v,st<1?1:0)}${su}</text>`).join('')}
@@ -746,16 +771,17 @@ const KP=[...['ca','parc_mobile','internet_mobile','mobile_money'].map(k=>({n:IS
  {n:"Concentration du chiffre d'affaires (HHI)",f:q=>hhi('ca',q),fm:v=>fmt(v),r:'rev',d:v=>v>2500?'marché très concentré (au-delà de 2 500)':v>1500?'marché moyennement concentré':'marché peu concentré'}];
 // liseré aux couleurs des opérateurs, proportionnel à leur part (s'anime en s'élargissant)
 const strip=(ind,q)=>{const t=stV(ind,q);return t&&!IS[ind].moy?`<div class="strip" aria-hidden="true">${stOps(ind).map(o=>`<i data-g="${(stV(ind,q,o)||0)/t*100}" style="background:${OPS[o].c}"></i>`).join('')}</div>`:''};
-const tile=(t,q,i)=>{const v=t.f(q);return `<button class="kp" data-act="srub" data-id="${t.r}">${t.ind?strip(t.ind,q):''}<span>${t.n}</span><b${v==null?'':` data-cnt="${v}" data-k="${i}"`}>${v==null?'—':t.fm(v)}</b><small>${pcs(t.f(qOff(q,1)),v)} sur un trimestre · ${pcs(t.f(qOff(q,4)),v)} sur un an</small>${t.d&&v!=null?`<small>${t.d(v)}</small>`:''}${spark(qsUp().map(t.f))}</button>`};
+const tile=(t,q,i)=>{const v=t.f(q);return `<button class="kp" data-act="srub" data-id="${t.r}">${t.ind?strip(t.ind,q):''}<span>${t.n}</span><b${v==null?'':` data-cnt="${v}" data-k="${i}"`}>${v==null?'—':t.fm(v)}</b><small>${varTxt(t.f,q,t.ind)}</small>${t.d&&v!=null?`<small>${t.d(v)}</small>`:''}${spark(qsUp().map(t.f))}</button>`};
 function faits(q){
- const a=qOff(q,4),p=qOff(q,1),out=[],ca=stV('ca',q),caA=stV('ca',a),mx=Math.max(...qsUp().map(x=>stV('ca',x)||0));
+ const a=qAn(q),p=qOff(q,1),out=[],ca=stV('ca',q),caA=stV('ca',a),mx=Math.max(...qsUp().map(x=>stV('ca',x)||0));
  if(ca)out.push(`Le chiffre d'affaires du marché atteint ${big(ca,'FCFA')}${vpct(caA,ca)?` (${vpct(caA,ca)} sur un an)`:''}${ca>=mx&&qsUp().length>1?", son plus haut niveau depuis le début de la série":''}.`);
  const ops=stOps('ca').filter(o=>stV('ca',q,o)).sort((x,y)=>stV('ca',q,y)-stV('ca',q,x)),sh=(o,x)=>stV('ca',x,o)/stV('ca',x)*100;
  if(ops.length){const l=ops[0];out.push(`${esc(OPS[l].s)} réalise ${fmt(sh(l,q),1)} % du chiffre d'affaires du marché${stV('ca',a,l)?` (${ptsTxt(sh(l,q)-sh(l,a))} sur un an)`:''}.`)}
  const mv=ops.filter(o=>stV('ca',a,o)).map(o=>[o,stV('ca',q,o)/stV('ca',a,o)-1]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))[0];
  if(mv)out.push(`Plus forte variation annuelle du chiffre d'affaires : ${esc(OPS[mv[0]].s)}, ${vpct(1,1+mv[1])}.`);
- const pm=stV('parc_mobile',q);if(pm)out.push(`Le parc mobile compte ${big(pm,'abonnés')}${vpct(stV('parc_mobile',p),pm)?` (${vpct(stV('parc_mobile',p),pm)} sur un trimestre, ${vpct(stV('parc_mobile',a),pm)||'—'} sur un an)`:''}.`);
- const n=allFlags().filter(f=>f.q===q).length;if(n)out.push(`${n} valeur${n>1?'s':''} de ce trimestre ${n>1?'sont signalées':'est signalée'} à vérifier.`);
+ const pm=stV('parc_mobile',q);if(pm&&H.sa)out.push(`Le parc mobile compte ${big(pm,'abonnés')} ${partielle(q)?'au '+qLab(triDe(q).pop()):'en fin d\'année'}${vpct(stV('parc_mobile',a),pm)?` (${vpct(stV('parc_mobile',a),pm)} sur un an)`:''}.`);
+ else if(pm)out.push(`Le parc mobile compte ${big(pm,'abonnés')}${vpct(stV('parc_mobile',p),pm)?` (${vpct(stV('parc_mobile',p),pm)} sur un trimestre, ${vpct(stV('parc_mobile',a),pm)||'—'} sur un an)`:''}.`);
+ const n=allFlags().filter(f=>f.q===q).length;if(n)out.push(`${n} valeur${n>1?'s':''} de ${H.sa?'cette année':'ce trimestre'} ${n>1?'sont signalées':'est signalée'} à vérifier.`);
  return out;
 }
 const shareBars=q=>['ca','parc_mobile','internet_mobile','mobile_money'].map(k=>{const t=stV(k,q);if(!t)return '';
@@ -765,33 +791,33 @@ function dTable(ind){
  const qs=qsUp(),u=IS[ind].u,ops=stOps(ind),segs=IS[ind].seg?[...new Set(STAT.filter(r=>r.ind===ind).map(r=>r.seg))]:[];
  const c=v=>v==null?'—':u==='%'?fmt(v,1):u==='FCFA'?(v/1e9).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}):fmt(v);
  const cell=(v,fl)=>`<td class="n">${c(v)}${fl&&fl.length?` <span class="avf" title="À vérifier : ${esc(fl.join(' ; '))}" aria-label="À vérifier : ${esc(fl.join(' ; '))}">!</span>`:''}</td>`;
+ const tm=x=>{const m=trous(ind,x);return m.length?` <span class="avf" title="Incomplet, non déclaré : ${esc(m.join(' ; '))}" aria-label="Incomplet, non déclaré : ${esc(m.join(' ; '))}">!</span>`:''};
  const rows=ops.flatMap(o=>[`<tr><td>${opCell(o)}</td>${qs.map(x=>cell(stV(ind,x,o),flags(ind,x,o))).join('')}</tr>`,
   ...segs.filter(s=>STAT.some(r=>r.ind===ind&&r.op===o&&r.seg===s)).map(s=>`<tr class="sub"><td>${esc(s)}</td>${qs.map(x=>cell(stV(ind,x,o,s))).join('')}</tr>`)]);
  return `<div class="scroll"><table class="dt"><thead><tr><th>${u==='FCFA'?'Mds FCFA':'Opérateur'}</th>${qs.map(x=>`<th class="n">${qLab(x)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}
-  ${IS[ind].moy?'':`<tr class="tot"><td><strong>Marché</strong></td>${qs.map(x=>`<td class="n"><strong>${c(stV(ind,x))}</strong></td>`).join('')}</tr>`}</tbody></table></div>`;
+  ${IS[ind].moy?'':`<tr class="tot"><td><strong>Marché</strong></td>${qs.map(x=>`<td class="n"><strong>${c(stV(ind,x))}</strong>${tm(x)}</td>`).join('')}</tr>`}</tbody></table></div>`;
 }
 function vue(q){
  const fl=allFlags(),two=vw()>=1000,w=two?(vw()-14)*.6-38:vw()-38;
  const ca=stV('ca',q),band=ca?`<div class="sbh"><span>Parts du chiffre d'affaires, ${qLab(q)}</span><b data-cnt="${ca}" data-k="0">${big(ca,'FCFA')}</b></div>
   <div class="sband">${stOps('ca').map(o=>{const p=(stV('ca',q,o)||0)/ca*100,tx=`${OPS[o].n} : ${fmt(p,1)} % du chiffre d'affaires`;return `<button data-act="sop" data-id="${o}" data-g="${p}" style="background:${OPS[o].c}" title="${esc(tx)}" aria-label="${esc(tx)}">${opCell(o).replace(esc(OPS[o].s),p>=15?esc(OPS[o].s):'')} ${fmt(p,0)} %</button>`}).join('')}</div>`:'';
  return `${band}<div class="kps">${KP.map((t,i)=>tile(t,q,i)).join('')}</div>
- <div class="fm"><h3>Faits marquants du ${qLab(q)}</h3><ul>${faits(q).map(x=>`<li>${x}</li>`).join('')}</ul><p class="small mut">Phrases produites automatiquement à partir des données, à relire avant toute publication.</p></div>
+ <div class="fm"><h3>Faits marquants ${duP(q)}</h3><ul>${faits(q).map(x=>`<li>${x}</li>`).join('')}</ul><p class="small mut">Phrases produites automatiquement à partir des données, à relire avant toute publication.</p></div>
   <div class="g2${two?' two':''}"><div class="card"><h3>Chiffre d'affaires</h3>${modes('ca')}${indChart('ca',w)}</div><div class="card"><h3>Parts de marché · ${qLab(q)}</h3>${shareBars(q)}<p class="small mut">Cliquez sur un opérateur pour ouvrir sa fiche.</p></div></div>
  <h3>Points à vérifier (${fl.length})</h3>${fl.length?`<ul class="small">${fl.map(f=>`<li>${qLab(f.q)} · ${esc(OPS[f.o]?.s||f.o)} · ${IS[f.ind].n} : ${esc(f.t)}</li>`).join('')}</ul>`:'<p class="mut">Aucun.</p>'}`;
 }
 function rubView(rk,q){
- const p=qOff(q,1),a=qOff(q,4);
  return RUB[rk].i.map(ind=>{const u=IS[ind].u,t=stV(ind,q);
-  const mt=(n,f,o)=>{const v=f(q);return `<div class="kp st">${o?`<div class="strip" aria-hidden="true"><i data-g="100" style="background:${OPS[o].c}"></i></div>`:strip(ind,q)}<span>${o?opCell(o):n}</span><b>${v==null?'—':big(v,u)}</b><small>${pcs(f(p),v)} sur un trimestre · ${pcs(f(a),v)} sur un an</small>${o&&t&&v!=null?`<small>Part de marché : ${fmt(v/t*100,1)} %</small>`:''}</div>`};
+  const mt=(n,f,o)=>{const v=f(q);return `<div class="kp st">${o?`<div class="strip" aria-hidden="true"><i data-g="100" style="background:${OPS[o].c}"></i></div>`:strip(ind,q)}<span>${o?opCell(o):n}</span><b>${v==null?'—':big(v,u)}</b><small>${varTxt(f,q,ind,o)}</small>${o&&t&&v!=null?`<small>Part de marché : ${fmt(v/t*100,1)} %</small>`:''}</div>`};
   return `<h3>${IS[ind].n}</h3><div class="kps">${IS[ind].moy?'':mt('Marché',x=>stV(ind,x))}${stOps(ind).map(o=>mt(esc(OPS[o].n),x=>stV(ind,x,o),o)).join('')}</div>
-  <div class="card"><h3>Évolution par trimestre</h3>${modes(ind)}${indChart(ind,vw()-40)}</div>
-  <h3>Données trimestrielles${u==='FCFA'?' (milliards de FCFA)':''}</h3>${dTable(ind)}`}).join('');
+  <div class="card"><h3>Évolution par ${H.sa?'année':'trimestre'}</h3>${modes(ind)}${indChart(ind,vw()-40)}</div>
+  <h3>Données ${H.sa?'annuelles':'trimestrielles'}${u==='FCFA'?' (milliards de FCFA)':''}</h3>${dTable(ind)}`}).join('');
 }
 function fiche(o,q){
- const a=qOff(q,4),inds=Object.keys(IS).filter(k=>STAT.some(r=>r.ind===k&&r.op===o&&r.v)),ar=arpu(q,o);
+ const a=qAn(q),inds=Object.keys(IS).filter(k=>STAT.some(r=>r.ind===k&&r.op===o&&r.v)),ar=arpu(q,o);
  return `<div class="acts" style="justify-content:space-between;margin-top:0"><h3 style="margin:0">Fiche opérateur · ${opCell(o)}</h3><button class="alt" data-act="sop" data-id="">Retour au marché</button></div>
- <div class="kps">${inds.map(k=>{const v=stV(k,q,o),t=stV(k,q);return `<div class="kp st"><span>${IS[k].n}</span><b>${v==null?'—':big(v,IS[k].u)}</b><small>${pcs(stV(k,a,o),v)} sur un an${v!=null&&t?` · part de marché ${fmt(v/t*100,1)} %`:''}</small>${spark(qsUp().map(x=>stV(k,x,o)))}</div>`}).join('')}
- ${ar?`<div class="kp st"><span>Revenu mobile par abonné</span><b>${fmt(ar)} FCFA/mois</b><small>${pcs(arpu(a,o),ar)} sur un an · marché : ${fmt(arpu(q))} FCFA/mois</small>${spark(qsUp().map(x=>arpu(x,o)))}</div>`:''}</div>
+ <div class="kps">${inds.map(k=>{const v=stV(k,q,o),t=stV(k,q);return `<div class="kp st"><span>${IS[k].n}</span><b>${v==null?'—':big(v,IS[k].u)}</b><small>${H.sa?varTxt(x=>stV(k,x,o),q,k,o):`${pcs(stV(k,a,o),v)} sur un an`}${v!=null&&t?` · part de marché ${fmt(v/t*100,1)} %`:''}</small>${spark(qsUp().map(x=>stV(k,x,o)))}</div>`}).join('')}
+ ${ar?`<div class="kp st"><span>Revenu mobile par abonné</span><b>${fmt(ar)} FCFA/mois</b><small>${H.sa?varTxt(x=>arpu(x,o),q):`${pcs(arpu(a,o),ar)} sur un an`} · marché : ${fmt(arpu(q))} FCFA/mois</small>${spark(qsUp().map(x=>arpu(x,o)))}</div>`:''}</div>
  <div class="card"><h3>Chiffre d'affaires par segment</h3>${sChart(segSer('ca',o),'FCFA','e',`Chiffre d'affaires de ${OPS[o]?.n||o} par segment`,vw()-40)}</div>`;
 }
 const met=()=>`<div class="card"><h3>Sources</h3><p>Statistiques trimestrielles transmises par Orange Mali, Moov Africa Malitel (SOTELMA dans les classeurs antérieurs à fin 2025) et Telecel Mali (ATEL), consolidées dans les classeurs « Données Opérateur ». Le script <code>4-collecte/extraire-statistiques.ps1</code> les lit et produit <code>1-donnees/indicateurs.csv</code>. Les abonnés par formule, l'internet sur smartphone, le revenu par abonné déclaré, la couverture et les recettes mobile money viennent des formulaires bruts de chaque opérateur, lus par <code>4-collecte/extraire-formulaires.ps1</code> dans <code>1-donnees/indicateurs-detail.csv</code> ; un formulaire non rempli laisse le trimestre vide. Ces données restent sur le poste de l'observatoire et ne sont pas publiées en ligne.</p>
@@ -802,7 +828,8 @@ const met=()=>`<div class="card"><h3>Sources</h3><p>Statistiques trimestrielles 
  <li>Revenu mobile par abonné : chiffre d'affaires mobile du trimestre ÷ abonnés mobile ÷ 3, en FCFA par mois.</li>
  <li>Couverture : taux déclaré par chaque opérateur, en %. Comme le revenu par abonné déclaré, il n'a pas de total de marché.</li>
  <li>Indice de concentration HHI : somme des carrés des parts de marché en %, de 0 à 10 000. Au-delà de 2 500 (seuil couramment retenu), le marché est dit très concentré.</li>
- <li>Variations : sur un trimestre, par rapport au trimestre précédent ; sur un an, par rapport au même trimestre de l'année précédente.</li></ul>
+ <li>Variations : sur un trimestre, par rapport au trimestre précédent ; sur un an, par rapport au même trimestre de l'année précédente.</li>
+ <li>Affichage par année : somme des trimestres pour le chiffre d'affaires, les investissements et les recettes mobile money ; moyenne des trimestres déclarés pour le revenu par abonné ; valeur du dernier trimestre pour les abonnés, les comptes, les effectifs et la couverture. Une année sans ses quatre trimestres est dite partielle et n'est pas comparée à la précédente. Un trimestre non déclaré est signalé, jamais estimé.</li></ul>
  <h3>Contrôles</h3><p>Toute valeur identique à celle du trimestre précédent est signalée à vérifier, de même que les anomalies relevées lors de l'extraction (recopie, révision). Dans les tableaux, le point d'exclamation orange en donne la raison au survol.</p></div>`;
 function saveStat(){
  const t='﻿'+['trimestre;operateur;segment;indicateur;valeur;unite',...STAT.slice().sort((a,b)=>(a.q+a.ind+a.op+a.seg).localeCompare(b.q+b.ind+b.op+b.seg)).map(r=>[qLab(r.q),OPS[r.op]?.n||r.op,r.seg,IS[r.ind].n,r.v,IS[r.ind].u].join(';'))].join('\r\n');
@@ -810,9 +837,10 @@ function saveStat(){
 }
 V.statistique=()=>{
  if(!STAT.length)return `<h2>Tableau de bord statistique</h2><div class="msg">Le fichier <code>1-donnees/indicateurs.csv</code> est introuvable. Lancez <code>4-collecte/extraire-statistiques.ps1</code> pour le créer à partir des classeurs trimestriels déposés dans <code>1-donnees/statistiques</code>.</div>`;
- const all=stQs();if(!all.includes(H.sq))H.sq=all[all.length-1];const q=H.sq,qs=qsUp();
+ const all=stQs();if(!all.includes(H.sq))H.sq=(H.sa&&all.filter(a=>!partielle(a)).pop())||all[all.length-1];const q=H.sq,qs=qsUp();
  return `<h2>Tableau de bord statistique</h2><p class="mut">Marché des télécommunications au Mali · statistiques trimestrielles transmises par les opérateurs.</p>
- <div class="sbar"><label>Publication <select id="ssq">${all.slice().reverse().map(x=>`<option value="${x}"${x===q?' selected':''}>${qLab(x)}</option>`).join('')}</select></label>
+ <div class="sbar"><label>Affichage <select id="ssa"><option value="">Par trimestre</option><option value="1"${H.sa?' selected':''}>Par année</option></select></label>
+ <label>${H.sa?'Année':'Publication'} <select id="ssq">${all.slice().reverse().map(x=>`<option value="${x}"${x===q?' selected':''}>${qLab(x)}</option>`).join('')}</select></label>
  <label>Opérateur <select id="ssop"><option value="">Tous</option>${SOPS.map(o=>`<option value="${o}"${H.sop===o?' selected':''}>${esc(OPS[o]?.n||o)}</option>`).join('')}</select></label>
  <span class="per">Période : ${qLab(qs[0])} – ${qLab(q)}</span><button class="dlb" data-act="sdl">Télécharger les données (CSV)</button></div>
  <nav class="rubs" aria-label="Rubriques">${Object.entries(RUB).map(([k,r])=>`<button data-act="srub" data-id="${k}" aria-current="${!H.sop&&H.st===k?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${r.ic}"/></svg>${r.n}</button>`).join('')}</nav>
@@ -946,6 +974,7 @@ document.addEventListener('change',e=>{
  else if(t.id==='fsv'){F.sv=t.value;catBody()}
  else if(t.id==='hsv'){H.sv=t.value;render()}
  else if(t.id==='ssq'){H.sq=t.value;render()}
+ else if(t.id==='ssa'){const y=H.sq.slice(0,4);H.sa=!!t.value;H.sq=!H.sa?triDe(y).pop():partielle(y)?'':y;render()}
  else if(t.id==='ssop'){H.sop=t.value;render()}
  else if(t.id==='sop'||t.id==='ssv')offerOpts();
  else if(t.id==='ifile'&&t.files[0]){t.files[0].text().then(x=>{$('imp').value=x;impText=x})}
